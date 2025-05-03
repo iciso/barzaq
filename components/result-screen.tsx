@@ -6,6 +6,7 @@ import type { Question } from "@/lib/types"
 import { Progress } from "@/components/ui/progress"
 import { afterlifeStages } from "@/lib/stages"
 import * as LucideIcons from "lucide-react"
+import { ImanOMeter } from "./iman-o-meter"
 
 interface ResultScreenProps {
   barakahPoints: number
@@ -90,13 +91,14 @@ export function ResultScreen({ barakahPoints, totalPossiblePoints, answers, ques
         </div>
 
         <div className="space-y-2">
-          <div className="flex justify-between text-sm">
-            <span>
-              Barakah Points: {barakahPoints}/{totalPossiblePoints}
-            </span>
-            <span>{percentage}%</span>
-          </div>
-          <Progress value={percentage} className="h-3 bg-slate-700" />
+          <ImanOMeter
+            score={barakahPoints}
+            maxScore={totalPossiblePoints}
+            size="lg"
+            showLabel={true}
+            showPercentage={true}
+            animated={true}
+          />
         </div>
 
         <div className="bg-slate-700 p-4 rounded-md">

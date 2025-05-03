@@ -366,9 +366,13 @@ export function StageComparisonView({ stage, onContinue, onBack }: StageComparis
 
   return (
     <Card className="w-full bg-slate-800 text-white border-slate-700">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold text-amber-500">{content.title}: Believer vs. Disbeliever</CardTitle>
-        <CardDescription className="text-slate-300">
+      <CardHeader className="text-center px-4 sm:px-8 md:px-16">
+        <CardTitle className="text-xl sm:text-2xl font-bold text-amber-500">
+          {content.title}:
+          <br />
+          Believer vs. Disbeliever
+        </CardTitle>
+        <CardDescription className="text-slate-300 text-sm sm:text-base">
           Compare the experiences of believers and disbelievers during {content.description.toLowerCase()}
         </CardDescription>
       </CardHeader>
@@ -378,20 +382,29 @@ export function StageComparisonView({ stage, onContinue, onBack }: StageComparis
           <TabsList className="grid grid-cols-3 bg-slate-700 mb-4">
             <TabsTrigger
               value="side-by-side"
-              className="data-[state=active]:bg-amber-600 data-[state=active]:text-white"
+              className="data-[state=active]:bg-amber-600 data-[state=active]:text-white text-xs sm:text-sm px-1 sm:px-2"
             >
-              Side by Side
+              <span className="hidden sm:inline">Side by Side</span>
+              <span className="sm:hidden">Compare</span>
             </TabsTrigger>
-            <TabsTrigger value="believer" className="data-[state=active]:bg-blue-700 data-[state=active]:text-white">
-              Believer's Experience
+            <TabsTrigger
+              value="believer"
+              className="data-[state=active]:bg-blue-700 data-[state=active]:text-white text-xs sm:text-sm px-1 sm:px-2"
+            >
+              <span className="hidden sm:inline">Believer's Experience</span>
+              <span className="sm:hidden">Believer</span>
             </TabsTrigger>
-            <TabsTrigger value="disbeliever" className="data-[state=active]:bg-red-800 data-[state=active]:text-white">
-              Disbeliever's Experience
+            <TabsTrigger
+              value="disbeliever"
+              className="data-[state=active]:bg-red-800 data-[state=active]:text-white text-xs sm:text-sm px-1 sm:px-2"
+            >
+              <span className="hidden sm:inline">Disbeliever's Experience</span>
+              <span className="sm:hidden">Disbeliever</span>
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="side-by-side" className="mt-0">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Believer Column */}
               <div className="space-y-4">
                 <div className="bg-blue-900/30 p-4 rounded-lg">
@@ -444,7 +457,7 @@ export function StageComparisonView({ stage, onContinue, onBack }: StageComparis
                 <Quote className="h-5 w-5 text-amber-500" />
                 <h3 className="font-semibold text-amber-500">Quranic References & Hadith</h3>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-3">
                   {content.believer.quotes.map((quote, index) => (
                     <div key={index} className="pl-4 border-l-4 border-amber-500/50 py-2">

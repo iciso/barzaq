@@ -8,13 +8,21 @@ import { SakaratulMawtScene } from "@/components/sakaratul-mawt-scene"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowRight, Info, BookOpen, Users, Heart, Feather, MessageCircle, Clock, HelpCircle, X } from "lucide-react"
 import { TransitionLoader } from "./transition-loader"
+import { ImanOMeter } from "./iman-o-meter"
 
 interface SakaratulMawtSplashScreenProps {
   onContinue: () => void
   isFirstScreen?: boolean
+  barakahPoints?: number
+  totalPossiblePoints?: number
 }
 
-export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }: SakaratulMawtSplashScreenProps) {
+export function SakaratulMawtSplashScreen({
+  onContinue,
+  isFirstScreen = false,
+  barakahPoints = 0,
+  totalPossiblePoints = 100,
+}: SakaratulMawtSplashScreenProps) {
   const [activeTab, setActiveTab] = useState<string>("believer")
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null)
   const [hasExplored, setHasExplored] = useState(false)
@@ -458,7 +466,7 @@ export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }:
 
   return (
     <Card className="w-full bg-slate-800 text-white border-slate-700 pt-4">
-      <CardHeader className="text-center px-12 md:px-16 lg:px-24">
+      <CardHeader className="text-center">
         {showWelcomeTitle ? (
           <>
             <CardTitle className="text-3xl font-bold text-amber-500">Welcome to Barzaq</CardTitle>
@@ -468,17 +476,21 @@ export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }:
           </>
         ) : (
           <>
-            <CardTitle className="text-2xl font-bold text-amber-500">
-              Sakaratul Mawt (Moment of Death): Believer vs. Disbeliever
-            </CardTitle>
+            <CardTitle className="text-2xl font-bold text-amber-500">Sakaratul Mawt (Moment of Death)</CardTitle>
             <CardDescription className="text-slate-300">
-              Compare the experiences of believers and disbelievers during the moment when the soul leaves the body
+              Explore the Islamic understanding of death and prepare for the journey ahead
             </CardDescription>
           </>
         )}
       </CardHeader>
 
       <CardContent className="space-y-6 relative">
+        {/* Add Iman-o-meter at the top */}
+        <div className="bg-slate-700/50 p-4 rounded-md">
+          <h3 className="font-semibold text-amber-400 mb-2">Your Faith Level</h3>
+          <ImanOMeter score={barakahPoints} maxScore={totalPossiblePoints} size="md" showLabel={true} />
+        </div>
+
         {isFirstScreen && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 bg-slate-700 p-4 rounded-md">
             <h3 className="font-semibold text-amber-400 mb-2">Begin Your Journey</h3>
@@ -586,11 +598,11 @@ export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }:
         </div>
       </CardContent>
 
-      <CardFooter className="flex flex-col sm:flex-row justify-between gap-4">
-        <div className="text-sm text-slate-400 max-w-[600px]">
+      <CardFooter className="flex justify-between">
+        <div className="text-sm text-slate-400">
           {hasExplored
             ? "You've explored some topics. Ready to continue?"
-            : "Explore the topics by clicking on the two tabs and their six attendant icons each to experience the Believer's and Disbeliever's status at death, before you begin the journey"}
+            : "Explore the topics by clicking on the two tabs and their six attendant icons each to experience the Believer's and Disbeliever's status at death, before you continue the journey"}
         </div>
         <Button
           onClick={handleBeginJourney}

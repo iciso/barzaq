@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { questions } from "@/lib/questions"
 import { afterlifeStages } from "@/lib/stages"
 import type { GameState, AfterlifeStage } from "@/lib/types"
@@ -17,6 +17,8 @@ import { DestinationVisualization } from "@/components/destination-visualization
 import { DeathExperienceScene } from "@/components/death-experience-scene"
 import { SakaratulMawtSplashScreen } from "@/components/sakaratul-mawt-splash-screen"
 import { StageComparisonView } from "@/components/stage-comparison-view"
+import { Logo } from "./logo"
+import { TextLogo } from "./text-logo"
 
 export function BarzaqGame() {
   const [gameState, setGameState] = useState<GameState>("stage")
@@ -31,6 +33,18 @@ export function BarzaqGame() {
   const [showDeathExperience, setShowDeathExperience] = useState(false)
   const [showSakaratulMawtSplash, setShowSakaratulMawtSplash] = useState(true)
   const [showComparison, setShowComparison] = useState(false)
+  const [logoLoaded, setLogoLoaded] = useState(false)
+
+  // Calculate total possible points
+  const totalPossiblePoints = questions.reduce((sum, q) => sum + q.points, 0)
+
+  // Check if logo loads correctly
+  useEffect(() => {
+    const img = new Image()
+    img.src = "/logo.png"
+    img.onload = () => setLogoLoaded(true)
+    img.onerror = () => setLogoLoaded(false)
+  }, [])
 
   // Filter questions for the current stage
   const stageQuestions = questions.filter((q) => q.stage === currentStage)
@@ -40,9 +54,6 @@ export function BarzaqGame() {
 
   // Get current stage info
   const stageInfo = afterlifeStages.find((s) => s.id === currentStage)
-
-  // Calculate total possible points
-  const totalPossiblePoints = questions.reduce((sum, q) => sum + q.points, 0)
 
   // Start the game
   const startGame = () => {
@@ -155,6 +166,7 @@ export function BarzaqGame() {
 
   return (
     <div className="w-full max-w-4xl mx-auto p-4 relative">
+      <div className="flex justify-center mb-6">{logoLoaded ? <Logo size="lg" /> : <TextLogo size="lg" />}</div>
       {/* Audio controller */}
       <AudioController enableSound={soundEnabled} onToggleSound={toggleSound} />
 
@@ -192,11 +204,22 @@ export function BarzaqGame() {
 
       {/* Game screens */}
       {showSakaratulMawtSplash && (
-        <SakaratulMawtSplashScreen onContinue={handleSplashScreenContinue} isFirstScreen={true} />
+        <SakaratulMawtSplashScreen
+          onContinue={handleSplashScreenContinue}
+          isFirstScreen={true}
+          barakahPoints={barakahPoints}
+          totalPossiblePoints={totalPossiblePoints}
+        />
       )}
 
       {showComparison && (
-        <StageComparisonView stage={currentStage} onContinue={handleComparisonContinue} onBack={handleComparisonBack} />
+        <StageComparisonView
+          stage={currentStage}
+          onContinue={handleComparisonContinue}
+          onBack={handleComparisonBack}
+          barakahPoints={barakahPoints}
+          totalPossiblePoints={totalPossiblePoints}
+        />
       )}
 
       {showDeathExperience && (
@@ -208,7 +231,12 @@ export function BarzaqGame() {
       )}
 
       {gameState === "stage" && stageInfo && !showSakaratulMawtSplash && !showDeathExperience && !showComparison && (
-        <StageScreen stage={stageInfo} onContinue={handleStageContinue} />
+        <StageScreen
+          stage={stageInfo}
+          onContinue={handleStageContinue}
+          barakahPoints={barakahPoints}
+          totalPossiblePoints={totalPossiblePoints}
+        />
       )}
 
       {gameState === "question" && currentQuestion && (
