@@ -8,21 +8,13 @@ import { SakaratulMawtScene } from "@/components/sakaratul-mawt-scene"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowRight, Info, BookOpen, Users, Heart, Feather, MessageCircle, Clock, HelpCircle, X } from "lucide-react"
 import { TransitionLoader } from "./transition-loader"
-import { ImanOMeter } from "./iman-o-meter"
 
 interface SakaratulMawtSplashScreenProps {
   onContinue: () => void
   isFirstScreen?: boolean
-  barakahPoints?: number
-  totalPossiblePoints?: number
 }
 
-export function SakaratulMawtSplashScreen({
-  onContinue,
-  isFirstScreen = false,
-  barakahPoints = 0,
-  totalPossiblePoints = 100,
-}: SakaratulMawtSplashScreenProps) {
+export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }: SakaratulMawtSplashScreenProps) {
   const [activeTab, setActiveTab] = useState<string>("believer")
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null)
   const [hasExplored, setHasExplored] = useState(false)
@@ -48,6 +40,15 @@ export function SakaratulMawtSplashScreen({
       setShowHint(false)
     }
   }, [selectedTopic])
+
+  // Handle title transition when user starts exploring
+  // Remove this useEffect:
+  // useEffect(() => {
+  //   if (isFirstScreen && hasExplored && showWelcomeTitle) {
+  //     // We'll show the transition loader instead of trying to animate between titles
+  //     setShowTransitionLoader(true)
+  //   }
+  // }, [isFirstScreen, hasExplored, showWelcomeTitle]);
 
   // Add this function to handle the button click
   const handleBeginJourney = () => {
@@ -485,12 +486,6 @@ export function SakaratulMawtSplashScreen({
       </CardHeader>
 
       <CardContent className="space-y-6 relative">
-        {/* Add Iman-o-meter at the top */}
-        <div className="bg-slate-700/50 p-4 rounded-md">
-          <h3 className="font-semibold text-amber-400 mb-2">Your Faith Level</h3>
-          <ImanOMeter score={barakahPoints} maxScore={totalPossiblePoints} size="md" showLabel={true} />
-        </div>
-
         {isFirstScreen && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 bg-slate-700 p-4 rounded-md">
             <h3 className="font-semibold text-amber-400 mb-2">Begin Your Journey</h3>

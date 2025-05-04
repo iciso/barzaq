@@ -5,7 +5,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, ChevronUp } from "lucide-react"
 import type { Question } from "@/lib/types"
-import { ImanOMeter } from "./iman-o-meter"
 
 interface ProgressTrackerProps {
   currentQuestion: number
@@ -54,14 +53,7 @@ export function ProgressTracker({
 
           {isExpanded && (
             <div className="mt-3 space-y-2 text-sm">
-              <ImanOMeter score={barakahPoints} maxScore={totalPossiblePoints} size="sm" showLabel={true} />
-
-              <div className="flex justify-between">
-                <span className="text-slate-300">Barakah Points:</span>
-                <span className="text-amber-500">
-                  {barakahPoints}/{totalPossiblePoints}
-                </span>
-              </div>
+              {/* Removed Barakah Points display */}
               <div className="flex justify-between">
                 <span className="text-slate-300">Questions Answered:</span>
                 <span>

@@ -19,6 +19,7 @@ import { SakaratulMawtSplashScreen } from "@/components/sakaratul-mawt-splash-sc
 import { StageComparisonView } from "@/components/stage-comparison-view"
 import { Logo } from "./logo"
 import { TextLogo } from "./text-logo"
+import { ImanOMeter } from "./iman-o-meter"
 
 export function BarzaqGame() {
   const [gameState, setGameState] = useState<GameState>("stage")
@@ -34,9 +35,6 @@ export function BarzaqGame() {
   const [showSakaratulMawtSplash, setShowSakaratulMawtSplash] = useState(true)
   const [showComparison, setShowComparison] = useState(false)
   const [logoLoaded, setLogoLoaded] = useState(false)
-
-  // Calculate total possible points
-  const totalPossiblePoints = questions.reduce((sum, q) => sum + q.points, 0)
 
   // Check if logo loads correctly
   useEffect(() => {
@@ -54,6 +52,12 @@ export function BarzaqGame() {
 
   // Get current stage info
   const stageInfo = afterlifeStages.find((s) => s.id === currentStage)
+
+  // Calculate total possible points
+  const totalPossiblePoints = questions.reduce((sum, q) => sum + q.points, 0)
+
+  // Calculate iman level as percentage
+  const imanLevel = Math.round((barakahPoints / totalPossiblePoints) * 100)
 
   // Start the game
   const startGame = () => {
@@ -164,9 +168,18 @@ export function BarzaqGame() {
     setQuestionCount(count)
   }
 
+  // Determine if we should show the Iman-o-meter
+  const shouldShowImanOMeter = !showSakaratulMawtSplash && !showComparison
+
   return (
     <div className="w-full max-w-4xl mx-auto p-4 relative">
       <div className="flex justify-center mb-6">{logoLoaded ? <Logo size="lg" /> : <TextLogo size="lg" />}</div>
+
+      {/* Iman-o-meter */}
+      {shouldShowImanOMeter && (
+        <ImanOMeter imanLevel={imanLevel} totalPossiblePoints={totalPossiblePoints} currentPoints={barakahPoints} />
+      )}
+
       {/* Audio controller */}
       <AudioController enableSound={soundEnabled} onToggleSound={toggleSound} />
 
@@ -190,7 +203,7 @@ export function BarzaqGame() {
       {/* Visual effects layer */}
       <VisualEffects graveState={graveState} lightLevel={lightLevel} />
 
-      {/* Progress tracker */}
+      {/* Progress tracker - removed Barakah points display */}
       {gameState === "question" && (
         <ProgressTracker
           currentQuestion={currentQuestionIndex + 1}
@@ -204,22 +217,11 @@ export function BarzaqGame() {
 
       {/* Game screens */}
       {showSakaratulMawtSplash && (
-        <SakaratulMawtSplashScreen
-          onContinue={handleSplashScreenContinue}
-          isFirstScreen={true}
-          barakahPoints={barakahPoints}
-          totalPossiblePoints={totalPossiblePoints}
-        />
+        <SakaratulMawtSplashScreen onContinue={handleSplashScreenContinue} isFirstScreen={true} />
       )}
 
       {showComparison && (
-        <StageComparisonView
-          stage={currentStage}
-          onContinue={handleComparisonContinue}
-          onBack={handleComparisonBack}
-          barakahPoints={barakahPoints}
-          totalPossiblePoints={totalPossiblePoints}
-        />
+        <StageComparisonView stage={currentStage} onContinue={handleComparisonContinue} onBack={handleComparisonBack} />
       )}
 
       {showDeathExperience && (
@@ -231,12 +233,7 @@ export function BarzaqGame() {
       )}
 
       {gameState === "stage" && stageInfo && !showSakaratulMawtSplash && !showDeathExperience && !showComparison && (
-        <StageScreen
-          stage={stageInfo}
-          onContinue={handleStageContinue}
-          barakahPoints={barakahPoints}
-          totalPossiblePoints={totalPossiblePoints}
-        />
+        <StageScreen stage={stageInfo} onContinue={handleStageContinue} />
       )}
 
       {gameState === "question" && currentQuestion && (
