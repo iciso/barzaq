@@ -7,28 +7,23 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { SakaratulMawtScene } from "@/components/sakaratul-mawt-scene"
 import { motion } from "framer-motion"
 import { ArrowRight, ArrowLeft, Info } from "lucide-react"
+import { ImanOMeter } from "@/components/iman-o-meter"
 
 interface DeathExperienceSceneProps {
-  barakahPoints: number
-  totalPossiblePoints: number
+  imanPercentage: number
   onContinue: () => void
   onBack?: () => void
 }
 
-export function DeathExperienceScene({
-  barakahPoints,
-  totalPossiblePoints,
-  onContinue,
-  onBack,
-}: DeathExperienceSceneProps) {
+export function DeathExperienceScene({ imanPercentage, onContinue, onBack }: DeathExperienceSceneProps) {
   const [activeTab, setActiveTab] = useState<string>("believer")
   const [showInfo, setShowInfo] = useState(false)
 
-  // Calculate percentage score
-  const percentage = Math.round((barakahPoints / totalPossiblePoints) * 100)
+  // Remove this line
+  // const percentage = Math.round((barakahPoints / totalPossiblePoints) * 100)
 
-  // Determine visual intensity
-  const intensity = percentage >= 70 ? "high" : percentage >= 40 ? "medium" : "low"
+  // Determine visual intensity based on imanPercentage
+  const intensity = imanPercentage >= 70 ? "high" : imanPercentage >= 40 ? "medium" : "low"
 
   return (
     <Card className="w-full bg-slate-800 text-white border-slate-700">
@@ -41,15 +36,12 @@ export function DeathExperienceScene({
 
       <CardContent className="space-y-6">
         <div className="flex justify-between items-center">
-          <div className="text-sm text-slate-300">
-            Barakah Points:{" "}
-            <span className="text-amber-500 font-medium">
-              {barakahPoints}/{totalPossiblePoints}
-            </span>
-          </div>
           <Button variant="ghost" size="sm" onClick={() => setShowInfo(!showInfo)}>
             <Info className="h-4 w-4 mr-1" /> Info
           </Button>
+          <div className="w-64">
+            <ImanOMeter percentage={imanPercentage} size="sm" />
+          </div>
         </div>
 
         {showInfo && (

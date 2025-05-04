@@ -53,7 +53,12 @@ export function ProgressTracker({
 
           {isExpanded && (
             <div className="mt-3 space-y-2 text-sm">
-              {/* Removed Barakah Points display */}
+              <div className="flex justify-between">
+                <span className="text-slate-300">Barakah Points:</span>
+                <span className="text-amber-500">
+                  {barakahPoints}/{totalPossiblePoints}
+                </span>
+              </div>
               <div className="flex justify-between">
                 <span className="text-slate-300">Questions Answered:</span>
                 <span>

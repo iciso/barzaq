@@ -17,9 +17,6 @@ import { DestinationVisualization } from "@/components/destination-visualization
 import { DeathExperienceScene } from "@/components/death-experience-scene"
 import { SakaratulMawtSplashScreen } from "@/components/sakaratul-mawt-splash-screen"
 import { StageComparisonView } from "@/components/stage-comparison-view"
-import { Logo } from "./logo"
-import { TextLogo } from "./text-logo"
-import { ImanOMeter } from "./iman-o-meter"
 
 export function BarzaqGame() {
   const [gameState, setGameState] = useState<GameState>("stage")
@@ -35,6 +32,7 @@ export function BarzaqGame() {
   const [showSakaratulMawtSplash, setShowSakaratulMawtSplash] = useState(true)
   const [showComparison, setShowComparison] = useState(false)
   const [logoLoaded, setLogoLoaded] = useState(false)
+  const [imanPercentage, setImanPercentage] = useState(50) // Default to 50%
 
   // Check if logo loads correctly
   useEffect(() => {
@@ -55,9 +53,6 @@ export function BarzaqGame() {
 
   // Calculate total possible points
   const totalPossiblePoints = questions.reduce((sum, q) => sum + q.points, 0)
-
-  // Calculate iman level as percentage
-  const imanLevel = Math.round((barakahPoints / totalPossiblePoints) * 100)
 
   // Start the game
   const startGame = () => {
@@ -106,20 +101,22 @@ export function BarzaqGame() {
       [questionId]: answer,
     }))
 
-    // Update barakah points
+    // Update iman percentage
     if (isCorrect && question) {
-      setBarakahPoints((prev) => prev + question.points)
+      setImanPercentage((prev) => Math.min(100, prev + 5)) // Increase iman by 5% for correct answers
 
-      // Improve grave conditions for correct answers
-      if (barakahPoints > 30) {
+      // Improve grave conditions for higher iman
+      if (imanPercentage > 70) {
         setGraveState("expanded")
         setLightLevel("light")
-      } else if (barakahPoints > 15) {
+      } else if (imanPercentage > 40) {
         setLightLevel("dim")
       }
     } else {
-      // Worsen grave conditions for incorrect answers
-      if (barakahPoints < 10) {
+      setImanPercentage((prev) => Math.max(0, prev - 5)) // Decrease iman by 5% for incorrect answers
+
+      // Worsen grave conditions for lower iman
+      if (imanPercentage < 30) {
         setGraveState("constricted")
         setLightLevel("dark")
       }
@@ -150,6 +147,7 @@ export function BarzaqGame() {
     setCurrentStage("death")
     setCurrentQuestionIndex(0)
     setBarakahPoints(0)
+    setImanPercentage(50) // Reset to default 50%
     setAnswers({})
     setGraveState("neutral")
     setLightLevel("dim")
@@ -168,18 +166,12 @@ export function BarzaqGame() {
     setQuestionCount(count)
   }
 
-  // Determine if we should show the Iman-o-meter
-  const shouldShowImanOMeter = !showSakaratulMawtSplash && !showComparison
-
   return (
     <div className="w-full max-w-4xl mx-auto p-4 relative">
-      <div className="flex justify-center mb-6">{logoLoaded ? <Logo size="lg" /> : <TextLogo size="lg" />}</div>
-
-      {/* Iman-o-meter */}
-      {shouldShowImanOMeter && (
-        <ImanOMeter imanLevel={imanLevel} totalPossiblePoints={totalPossiblePoints} currentPoints={barakahPoints} />
-      )}
-
+      <div className="mb-6 text-center">
+        <h1 className="text-3xl font-bold text-amber-500">BARZAQ</h1>
+        <p className="text-slate-300">The Islamic Afterlife Journey</p>
+      </div>
       {/* Audio controller */}
       <AudioController enableSound={soundEnabled} onToggleSound={toggleSound} />
 
@@ -203,7 +195,7 @@ export function BarzaqGame() {
       {/* Visual effects layer */}
       <VisualEffects graveState={graveState} lightLevel={lightLevel} />
 
-      {/* Progress tracker - removed Barakah points display */}
+      {/* Progress tracker */}
       {gameState === "question" && (
         <ProgressTracker
           currentQuestion={currentQuestionIndex + 1}
@@ -221,15 +213,16 @@ export function BarzaqGame() {
       )}
 
       {showComparison && (
-        <StageComparisonView stage={currentStage} onContinue={handleComparisonContinue} onBack={handleComparisonBack} />
+        <StageComparisonView
+          stage={currentStage}
+          onContinue={handleComparisonContinue}
+          onBack={handleComparisonBack}
+          imanPercentage={imanPercentage}
+        />
       )}
 
       {showDeathExperience && (
-        <DeathExperienceScene
-          barakahPoints={barakahPoints}
-          totalPossiblePoints={totalPossiblePoints}
-          onContinue={handleDeathExperienceContinue}
-        />
+        <DeathExperienceScene imanPercentage={imanPercentage} onContinue={handleDeathExperienceContinue} />
       )}
 
       {gameState === "stage" && stageInfo && !showSakaratulMawtSplash && !showDeathExperience && !showComparison && (
@@ -242,24 +235,20 @@ export function BarzaqGame() {
           questionNumber={currentQuestionIndex + 1}
           totalQuestions={stageQuestions.length}
           onAnswer={answerQuestion}
-          barakahPoints={barakahPoints}
+          imanPercentage={imanPercentage}
         />
       )}
 
       {gameState === "result" && (
         <>
           <ResultScreen
-            barakahPoints={barakahPoints}
-            totalPossiblePoints={totalPossiblePoints}
+            imanPercentage={imanPercentage}
             answers={answers}
             questions={questions}
             onRestart={restartGame}
           />
           <div className="mt-6">
-            <DestinationVisualization
-              score={Math.round((barakahPoints / totalPossiblePoints) * 100)}
-              onClose={restartGame}
-            />
+            <DestinationVisualization score={imanPercentage} onClose={restartGame} />
           </div>
         </>
       )}

@@ -6,32 +6,33 @@ import type { Question } from "@/lib/types"
 import { Progress } from "@/components/ui/progress"
 import { afterlifeStages } from "@/lib/stages"
 import * as LucideIcons from "lucide-react"
+import { ImanOMeter } from "@/components/iman-o-meter"
 
 interface ResultScreenProps {
-  barakahPoints: number
-  totalPossiblePoints: number
+  imanPercentage: number
   answers: Record<number, string>
   questions: Question[]
   onRestart: () => void
 }
 
-export function ResultScreen({ barakahPoints, totalPossiblePoints, answers, questions, onRestart }: ResultScreenProps) {
-  const percentage = Math.round((barakahPoints / totalPossiblePoints) * 100)
+export function ResultScreen({ imanPercentage, answers, questions, onRestart }: ResultScreenProps) {
+  // Remove this line
+  // const percentage = Math.round((barakahPoints / totalPossiblePoints) * 100)
 
-  // Determine the outcome message based on percentage
+  // Use imanPercentage directly
   let outcome = ""
   let outcomeDescription = ""
   let quoteText = ""
   let quoteSource = ""
 
-  if (percentage >= 80) {
+  if (imanPercentage >= 80) {
     outcome = "Gardens of Paradise"
     outcomeDescription =
       "Your journey through the afterlife has led you to Jannah. Your faith and good deeds have earned you eternal bliss in the Gardens of Paradise."
     quoteText =
       "Indeed, those who have believed and done righteous deeds - they will have the Gardens of Paradise as a lodging, wherein they abide eternally."
     quoteSource = "Quran 18:107-108"
-  } else if (percentage >= 50) {
+  } else if (imanPercentage >= 50) {
     outcome = "Mercy of Allah"
     outcomeDescription =
       "Your journey has been mixed, but Allah's mercy is vast. Your faith has outweighed your shortcomings, and you have hope in Allah's forgiveness."
@@ -90,13 +91,9 @@ export function ResultScreen({ barakahPoints, totalPossiblePoints, answers, ques
         </div>
 
         <div className="space-y-2">
-          <div className="flex justify-between text-sm">
-            <span>
-              Barakah Points: {barakahPoints}/{totalPossiblePoints}
-            </span>
-            <span>{percentage}%</span>
+          <div className="mx-auto max-w-md">
+            <ImanOMeter percentage={imanPercentage} size="md" />
           </div>
-          <Progress value={percentage} className="h-3 bg-slate-700" />
         </div>
 
         <div className="bg-slate-700 p-4 rounded-md">

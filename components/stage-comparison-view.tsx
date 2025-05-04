@@ -6,11 +6,13 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ArrowRight, ArrowLeft, BookOpen, Quote } from "lucide-react"
 import type { AfterlifeStage } from "@/lib/types"
+import { ImanOMeter } from "@/components/iman-o-meter"
 
 interface StageComparisonViewProps {
   stage: AfterlifeStage
   onContinue: () => void
   onBack: () => void
+  imanPercentage: number
 }
 
 interface QuoteType {
@@ -360,7 +362,7 @@ const stageContent = {
   },
 }
 
-export function StageComparisonView({ stage, onContinue, onBack }: StageComparisonViewProps) {
+export function StageComparisonView({ stage, onContinue, onBack, imanPercentage = 50 }: StageComparisonViewProps) {
   const [activeTab, setActiveTab] = useState<string>("side-by-side")
   const content = stageContent[stage]
 
@@ -375,6 +377,11 @@ export function StageComparisonView({ stage, onContinue, onBack }: StageComparis
         <CardDescription className="text-slate-300 text-sm sm:text-base">
           Compare the experiences of believers and disbelievers during {content.description.toLowerCase()}
         </CardDescription>
+
+        {/* Iman-o-meter */}
+        <div className="mt-4 mx-auto">
+          <ImanOMeter percentage={imanPercentage} size="md" />
+        </div>
       </CardHeader>
 
       <CardContent className="space-y-6">

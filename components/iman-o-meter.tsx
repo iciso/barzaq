@@ -1,87 +1,83 @@
 "use client"
 
-import { useState } from "react"
-import { Card } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
+import { useState, useEffect } from "react"
+import { motion } from "framer-motion"
 
 interface ImanOMeterProps {
-  imanLevel: number // 0-100 percentage
-  totalPossiblePoints: number
-  currentPoints: number
+  percentage: number
+  showLabel?: boolean
+  size?: "sm" | "md" | "lg"
+  className?: string
 }
 
-export function ImanOMeter({ imanLevel, totalPossiblePoints, currentPoints }: ImanOMeterProps) {
-  const [isExpanded, setIsExpanded] = useState(false)
+export function ImanOMeter({ percentage, showLabel = true, size = "md", className = "" }: ImanOMeterProps) {
+  const [prevPercentage, setPrevPercentage] = useState(percentage)
 
-  // Determine background based on iman level
-  const getBackgroundImage = () => {
-    if (imanLevel >= 75) {
-      return "url('/paradise-bg.jpg')"
-    } else if (imanLevel >= 50) {
-      return "url('/neutral-bg.jpg')"
+  useEffect(() => {
+    setPrevPercentage(percentage)
+  }, [percentage])
+
+  // Determine size classes
+  const sizeClasses = {
+    sm: "h-4 max-w-xs",
+    md: "h-6 max-w-md",
+    lg: "h-8 max-w-lg",
+  }[size]
+
+  // Determine background based on percentage
+  const getBackground = () => {
+    if (percentage < 30) {
+      return "url(/placeholder.svg?height=50&width=400&query=hellfire%20flames%20background)"
+    } else if (percentage > 70) {
+      return "url(/placeholder.svg?height=50&width=400&query=paradise%20garden%20background)"
     } else {
-      return "url('/hellfire-bg.jpg')"
+      return "linear-gradient(to right, rgb(127, 29, 29), rgb(161, 98, 7), rgb(21, 128, 61))"
     }
   }
 
-  // Determine text color based on iman level
+  // Determine text color based on percentage
   const getTextColor = () => {
-    if (imanLevel >= 75) {
-      return "text-emerald-500"
-    } else if (imanLevel >= 50) {
-      return "text-amber-500"
-    } else {
-      return "text-red-500"
-    }
+    if (percentage < 30) return "text-red-500"
+    if (percentage > 70) return "text-green-500"
+    return "text-amber-500"
   }
 
   return (
-    <div
-      className="absolute top-4 left-1/2 transform -translate-x-1/2 z-30 cursor-pointer"
-      onClick={() => setIsExpanded(!isExpanded)}
-    >
-      <Card
-        className={`transition-all duration-300 overflow-hidden border-2 ${
-          imanLevel >= 75 ? "border-emerald-500" : imanLevel >= 50 ? "border-amber-500" : "border-red-500"
-        }`}
+    <div className={`${className}`}>
+      {showLabel && (
+        <div className="flex justify-between items-center mb-1 text-sm">
+          <span className="text-red-400">Low Iman</span>
+          <span className="font-medium text-amber-500">Iman-o-meter</span>
+          <span className="text-green-400">High Iman</span>
+        </div>
+      )}
+      <div
+        className={`${sizeClasses} rounded-full overflow-hidden relative`}
         style={{
-          width: isExpanded ? "280px" : "140px",
-          backgroundImage: getBackgroundImage(),
+          backgroundImage: getBackground(),
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="bg-black/70 p-2 backdrop-blur-sm">
-          <div className="flex flex-col items-center">
-            <h3 className="text-white text-sm font-semibold">Iman-o-meter</h3>
-            <div className={`text-lg font-bold ${getTextColor()}`}>{imanLevel}%</div>
-
-            <Progress
-              value={imanLevel}
-              className="h-2 w-full mt-1"
-              indicatorClassName={imanLevel >= 75 ? "bg-emerald-500" : imanLevel >= 50 ? "bg-amber-500" : "bg-red-500"}
-            />
-
-            {isExpanded && (
-              <div className="mt-2 text-xs text-white">
-                <div className="flex justify-between w-full">
-                  <span>Faith Points:</span>
-                  <span className={getTextColor()}>
-                    {currentPoints}/{totalPossiblePoints}
-                  </span>
-                </div>
-                <div className="text-center mt-1 text-slate-300 text-[10px]">
-                  {imanLevel >= 75
-                    ? "Excellent faith level! Keep it up!"
-                    : imanLevel >= 50
-                      ? "Good faith level. Room for improvement."
-                      : "Faith needs strengthening. Seek knowledge."}
-                </div>
-              </div>
-            )}
-          </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-red-500 via-amber-500 to-green-500 opacity-30"></div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="bg-white w-0.5 h-full opacity-70"></div>
         </div>
-      </Card>
+        <motion.div
+          className="h-full bg-gradient-to-r from-red-500 via-amber-500 to-green-500 relative"
+          initial={{ width: `${prevPercentage}%` }}
+          animate={{ width: `${percentage}%` }}
+          transition={{ duration: 0.5 }}
+        >
+          <motion.div
+            className="absolute right-0 top-0 bottom-0 w-4 h-full bg-white rounded-full border-2 border-slate-800 shadow-md"
+            initial={{ scale: 1 }}
+            animate={{ scale: [1, 1.2, 1] }}
+            transition={{ duration: 0.3, times: [0, 0.5, 1] }}
+          ></motion.div>
+        </motion.div>
+      </div>
+      {showLabel && <div className={`text-center mt-1 text-sm font-medium ${getTextColor()}`}>{percentage}% Iman</div>}
     </div>
   )
 }

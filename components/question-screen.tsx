@@ -9,13 +9,14 @@ import { Progress } from "@/components/ui/progress"
 import type { Question } from "@/lib/types"
 import { afterlifeStages } from "@/lib/stages"
 import * as LucideIcons from "lucide-react"
+import { ImanOMeter } from "@/components/iman-o-meter"
 
 interface QuestionScreenProps {
   question: Question
   questionNumber: number
   totalQuestions: number
   onAnswer: (questionId: number, answer: string) => void
-  barakahPoints: number
+  imanPercentage: number
 }
 
 export function QuestionScreen({
@@ -23,7 +24,7 @@ export function QuestionScreen({
   questionNumber,
   totalQuestions,
   onAnswer,
-  barakahPoints,
+  imanPercentage,
 }: QuestionScreenProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<string>("")
   const [showExplanation, setShowExplanation] = useState(false)
@@ -63,7 +64,9 @@ export function QuestionScreen({
             </div>
             <span>{stageInfo?.title}</span>
           </div>
-          <div className="text-sm text-amber-500">Barakah Points: {barakahPoints}</div>
+          <div className="w-32">
+            <ImanOMeter percentage={imanPercentage} size="sm" showLabel={false} />
+          </div>
         </div>
         <div className="flex justify-between items-center text-sm text-slate-400 mb-2">
           <div>
