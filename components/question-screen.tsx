@@ -1,15 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { Progress } from "@/components/ui/progress"
 import type { Question } from "@/lib/types"
 import { afterlifeStages } from "@/lib/stages"
 import * as LucideIcons from "lucide-react"
-import { ImanOMeter } from "@/components/iman-o-meter"
+import { ImanOMeter } from "./iman-o-meter"
 
 interface QuestionScreenProps {
   question: Question
@@ -30,6 +30,15 @@ export function QuestionScreen({
   const [showExplanation, setShowExplanation] = useState(false)
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null)
 
+  // Get current stage info
+  const stageInfo = afterlifeStages.find((s) => s.id === question.stage)
+
+  // Dynamic icon component renderer
+  const renderIcon = (iconName: string) => {
+    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons]
+    return IconComponent ? <IconComponent className="h-4 w-4" /> : null
+  }
+
   const handleSubmit = () => {
     if (!selectedAnswer) return
 
@@ -45,18 +54,9 @@ export function QuestionScreen({
     setIsCorrect(null)
   }
 
-  // Get current stage info
-  const stageInfo = afterlifeStages.find((s) => s.id === question.stage)
-
-  // Dynamic icon component renderer
-  const renderIcon = (iconName: string) => {
-    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons]
-    return IconComponent ? <IconComponent className="h-4 w-4" /> : null
-  }
-
   return (
-    <Card className="w-full bg-slate-800 text-white border-slate-700">
-      <CardHeader>
+    <Card className="w-full bg-slate-800 border-slate-700 text-white">
+      <CardHeader className="border-b border-slate-700">
         <div className="flex justify-between items-center mb-2">
           <div className="flex items-center gap-2 text-sm text-slate-400">
             <div className="bg-amber-500/20 p-1 rounded-full text-amber-500">
@@ -74,34 +74,39 @@ export function QuestionScreen({
           </div>
         </div>
         <Progress value={(questionNumber / totalQuestions) * 100} className="h-2 bg-slate-700" />
-        <CardTitle className="mt-4 text-xl">{question.text}</CardTitle>
-        {question.source && (
-          <CardDescription className="text-slate-400 text-sm italic">Source: {question.source}</CardDescription>
-        )}
       </CardHeader>
-      <CardContent>
-        {!showExplanation ? (
-          <RadioGroup value={selectedAnswer} onValueChange={setSelectedAnswer} className="space-y-3">
-            {question.options.map((option) => (
-              <div key={option.value} className="flex items-center space-x-2 bg-slate-700 p-3 rounded-md">
-                <RadioGroupItem value={option.value} id={option.value} className="text-amber-500 border-slate-500" />
-                <Label htmlFor={option.value} className="flex-1 cursor-pointer">
-                  {option.label}
-                </Label>
-              </div>
-            ))}
-          </RadioGroup>
-        ) : (
-          <div className={`p-4 rounded-md ${isCorrect ? "bg-green-900/30" : "bg-red-900/30"}`}>
-            <h3 className={`font-semibold mb-2 ${isCorrect ? "text-green-400" : "text-red-400"}`}>
-              {isCorrect ? "Correct!" : "Incorrect"}
-            </h3>
-            <p className="mb-3">{question.explanation}</p>
-            {question.reference && <div className="text-sm text-slate-400 italic">{question.reference}</div>}
+      <CardContent className="pt-6">
+        <CardTitle className="text-xl mb-6 text-white">{question.text}</CardTitle>
+
+        <RadioGroup value={selectedAnswer} onValueChange={setSelectedAnswer} className="space-y-3">
+          {question.options.map((option) => (
+            <div key={option.value} className="flex items-start space-x-2">
+              <RadioGroupItem
+                value={option.value}
+                id={option.value}
+                disabled={showExplanation}
+                className="border-slate-500 text-amber-500"
+              />
+              <Label htmlFor={option.value} className="text-base font-normal leading-relaxed cursor-pointer">
+                {option.label}
+              </Label>
+            </div>
+          ))}
+        </RadioGroup>
+
+        {showExplanation && (
+          <div
+            className={`mt-6 p-4 rounded-md ${
+              isCorrect ? "bg-green-900/30 border border-green-800" : "bg-red-900/30 border border-red-800"
+            }`}
+          >
+            <p className="font-medium mb-2">{isCorrect ? "✓ Correct" : "✗ Incorrect"}</p>
+            <p className="text-slate-300">{question.explanation}</p>
+            {question.reference && <p className="mt-2 text-sm text-slate-400">{question.reference}</p>}
           </div>
         )}
       </CardContent>
-      <CardFooter>
+      <CardFooter className="border-t border-slate-700 pt-4">
         {!showExplanation ? (
           <Button
             onClick={handleSubmit}
@@ -112,7 +117,7 @@ export function QuestionScreen({
           </Button>
         ) : (
           <Button onClick={handleContinue} className="w-full bg-slate-600 hover:bg-slate-700 text-white">
-            Continue
+            Continue to Next Question
           </Button>
         )}
       </CardFooter>

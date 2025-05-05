@@ -329,7 +329,7 @@ export function SakaratulMawtScene({
         {/* Interactive information elements */}
         {interactive && (
           <>
-            {/* Soul info */}
+            {/* Soul info - Move to bottom right */}
             <div className="absolute bottom-10 right-6 z-20">
               <InfoTooltip
                 title="The Soul's Departure"
@@ -343,14 +343,14 @@ export function SakaratulMawtScene({
                 }
                 reference="The Prophet (PBUH) said: 'When the believer is about to depart from this world, angels with faces as bright as the sun descend... Then the Angel of Death comes and sits at his head and says, 'O good soul, come out to forgiveness and pleasure from Allah!'"
                 source="Narrated in Musnad Ahmad and Abu Dawud"
-                position="top"
+                position="left"
                 iconClass="bg-blue-500/20 text-blue-400"
               >
                 <Feather size={20} />
               </InfoTooltip>
             </div>
 
-            {/* Angels info */}
+            {/* Angels info - Keep at top left but adjust position */}
             <div className="absolute top-10 left-6 z-20">
               <InfoTooltip
                 title="Angels at Death"
@@ -365,15 +365,15 @@ export function SakaratulMawtScene({
                 }
                 reference="Allah says in the Quran: 'Say: The Angel of Death who has been entrusted with you will take your souls. Then to your Lord you will be returned.'"
                 source="Quran 32:11"
-                position="right"
+                position="bottom"
                 iconClass="bg-amber-500/20 text-amber-400"
               >
                 <Users size={20} />
               </InfoTooltip>
             </div>
 
-            {/* Last words info */}
-            <div className="absolute bottom-40 left-6 z-20">
+            {/* Last words info - Move to middle left */}
+            <div className="absolute top-1/3 left-6 z-20">
               <InfoTooltip
                 title="Last Words"
                 content={
@@ -394,7 +394,7 @@ export function SakaratulMawtScene({
               </InfoTooltip>
             </div>
 
-            {/* General info */}
+            {/* General info - Keep at bottom left */}
             <div className="absolute bottom-10 left-6 z-20">
               <InfoTooltip
                 title="Sakaratul Mawt"
@@ -409,7 +409,7 @@ export function SakaratulMawtScene({
                 }
                 reference="Allah says in the Quran: 'And the intoxication (sakrat) of death will bring the truth; that is what you were trying to avoid.'"
                 source="Quran 50:19"
-                position="right"
+                position="top"
               >
                 <Info size={20} />
               </InfoTooltip>

@@ -2,15 +2,16 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 interface ImanOMeterProps {
   percentage: number
-  showLabel?: boolean
   size?: "sm" | "md" | "lg"
+  showLabel?: boolean
   className?: string
 }
 
-export function ImanOMeter({ percentage, showLabel = true, size = "md", className = "" }: ImanOMeterProps) {
+export function ImanOMeter({ percentage, size = "md", showLabel = true, className = "" }: ImanOMeterProps) {
   const [prevPercentage, setPrevPercentage] = useState(percentage)
 
   useEffect(() => {
@@ -25,13 +26,25 @@ export function ImanOMeter({ percentage, showLabel = true, size = "md", classNam
   }[size]
 
   // Determine background based on percentage
-  const getBackground = () => {
+  const getBackgroundStyle = () => {
     if (percentage < 30) {
-      return "url(/placeholder.svg?height=50&width=400&query=hellfire%20flames%20background)"
+      // Hellfire background for low iman
+      return {
+        background: "linear-gradient(to right, rgba(153, 27, 27, 0.8), rgba(220, 38, 38, 0.8))",
+        boxShadow: "0 0 10px rgba(220, 38, 38, 0.5), 0 0 20px rgba(220, 38, 38, 0.3) inset",
+      }
     } else if (percentage > 70) {
-      return "url(/placeholder.svg?height=50&width=400&query=paradise%20garden%20background)"
+      // Paradise background for high iman
+      return {
+        background: "linear-gradient(to right, rgba(21, 128, 61, 0.8), rgba(34, 197, 94, 0.8))",
+        boxShadow: "0 0 10px rgba(34, 197, 94, 0.5), 0 0 20px rgba(34, 197, 94, 0.3) inset",
+      }
     } else {
-      return "linear-gradient(to right, rgb(127, 29, 29), rgb(161, 98, 7), rgb(21, 128, 61))"
+      // Neutral background for middle iman
+      return {
+        background: "linear-gradient(to right, rgba(146, 64, 14, 0.8), rgba(217, 119, 6, 0.8))",
+        boxShadow: "0 0 10px rgba(217, 119, 6, 0.5), 0 0 20px rgba(217, 119, 6, 0.3) inset",
+      }
     }
   }
 
@@ -43,7 +56,7 @@ export function ImanOMeter({ percentage, showLabel = true, size = "md", classNam
   }
 
   return (
-    <div className={`${className}`}>
+    <div className={cn("w-full", className)}>
       {showLabel && (
         <div className="flex justify-between items-center mb-1 text-sm">
           <span className="text-red-400">Low Iman</span>
@@ -52,19 +65,14 @@ export function ImanOMeter({ percentage, showLabel = true, size = "md", classNam
         </div>
       )}
       <div
-        className={`${sizeClasses} rounded-full overflow-hidden relative`}
-        style={{
-          backgroundImage: getBackground(),
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+        className={cn(
+          sizeClasses,
+          "rounded-full overflow-hidden relative bg-slate-800/50 backdrop-blur-sm border border-slate-700",
+        )}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-red-500 via-amber-500 to-green-500 opacity-30"></div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="bg-white w-0.5 h-full opacity-70"></div>
-        </div>
         <motion.div
-          className="h-full bg-gradient-to-r from-red-500 via-amber-500 to-green-500 relative"
+          className="h-full relative"
+          style={getBackgroundStyle()}
           initial={{ width: `${prevPercentage}%` }}
           animate={{ width: `${percentage}%` }}
           transition={{ duration: 0.5 }}
@@ -77,7 +85,9 @@ export function ImanOMeter({ percentage, showLabel = true, size = "md", classNam
           ></motion.div>
         </motion.div>
       </div>
-      {showLabel && <div className={`text-center mt-1 text-sm font-medium ${getTextColor()}`}>{percentage}% Iman</div>}
+      {showLabel && (
+        <div className={cn("text-center mt-1 text-sm font-medium", getTextColor())}>{percentage}% Iman</div>
+      )}
     </div>
   )
 }

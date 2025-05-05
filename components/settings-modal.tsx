@@ -21,6 +21,8 @@ interface SettingsModalProps {
   questionCount: number
   onChangeQuestionCount: (count: number) => void
   maxQuestions: number
+  useChatInterface?: boolean
+  onToggleChatInterface?: () => void
 }
 
 export function SettingsModal({
@@ -29,6 +31,8 @@ export function SettingsModal({
   questionCount,
   onChangeQuestionCount,
   maxQuestions,
+  useChatInterface = true,
+  onToggleChatInterface,
 }: SettingsModalProps) {
   const [open, setOpen] = useState(false)
 
@@ -89,6 +93,19 @@ export function SettingsModal({
               </div>
             </div>
           </div>
+
+          {/* Chat Interface Toggle */}
+          {onToggleChatInterface && (
+            <div className="space-y-2">
+              <div className="font-medium">Chat Interface</div>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="chat-interface" className="text-sm text-slate-400">
+                  Use chat-style question interface
+                </Label>
+                <Switch id="chat-interface" checked={useChatInterface} onCheckedChange={onToggleChatInterface} />
+              </div>
+            </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>

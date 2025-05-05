@@ -1,129 +1,112 @@
 "use client"
 
-import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SakaratulMawtScene } from "@/components/sakaratul-mawt-scene"
-import { motion } from "framer-motion"
-import { ArrowRight, ArrowLeft, Info } from "lucide-react"
-import { ImanOMeter } from "@/components/iman-o-meter"
+import { motion, AnimatePresence } from "framer-motion"
+import { ImanOMeter } from "./iman-o-meter"
 
 interface DeathExperienceSceneProps {
   imanPercentage: number
   onContinue: () => void
-  onBack?: () => void
 }
 
-export function DeathExperienceScene({ imanPercentage, onContinue, onBack }: DeathExperienceSceneProps) {
-  const [activeTab, setActiveTab] = useState<string>("believer")
-  const [showInfo, setShowInfo] = useState(false)
+export function DeathExperienceScene({ imanPercentage, onContinue }: DeathExperienceSceneProps) {
+  const [step, setStep] = useState(0)
+  const [showContinue, setShowContinue] = useState(false)
 
-  // Remove this line
-  // const percentage = Math.round((barakahPoints / totalPossiblePoints) * 100)
+  // Determine the experience based on iman percentage
+  const getExperienceType = () => {
+    if (imanPercentage >= 70) return "peaceful"
+    if (imanPercentage <= 30) return "difficult"
+    return "neutral"
+  }
 
-  // Determine visual intensity based on imanPercentage
-  const intensity = imanPercentage >= 70 ? "high" : imanPercentage >= 40 ? "medium" : "low"
+  const experienceType = getExperienceType()
+
+  // Content for each experience type
+  const experiences = {
+    peaceful: [
+      "Your soul is gently drawn from your body, like a drop of water from a cup.",
+      "The angels greet you with smiles and glad tidings, saying 'Peace be upon you, O pure soul. Come out to forgiveness from Allah and His pleasure.'",
+      "Your soul is wrapped in silk and fragrance, and carried upward through the heavens.",
+      "The gates of heaven open for you, and you are welcomed by the angels.",
+    ],
+    neutral: [
+      "Your soul separates from your body, neither with ease nor with great difficulty.",
+      "The angels approach with neutral expressions, neither harsh nor welcoming.",
+      "Your soul is taken and carried upward, passing through the heavens with some pauses along the way.",
+      "You await judgment, uncertain of what is to come.",
+    ],
+    difficult: [
+      "Your soul clings to your body, and is painfully extracted like a thorny branch pulled through wet wool.",
+      "The angels approach with stern faces, saying 'Come out, O impure soul, to the wrath of Allah.'",
+      "Your soul is wrapped in coarse cloth with a foul odor, and carried upward.",
+      "The gates of heaven are closed to you, and you are returned to earth.",
+    ],
+  }
+
+  // Colors for each experience type
+  const colors = {
+    peaceful: "text-green-400",
+    neutral: "text-amber-400",
+    difficult: "text-red-400",
+  }
+
+  // Background gradients for each experience type
+  const backgrounds = {
+    peaceful: "bg-gradient-to-b from-slate-900 via-green-950/30 to-slate-900",
+    neutral: "bg-gradient-to-b from-slate-900 via-amber-950/30 to-slate-900",
+    difficult: "bg-gradient-to-b from-slate-900 via-red-950/30 to-slate-900",
+  }
+
+  // Auto-advance through steps
+  useEffect(() => {
+    if (step < experiences[experienceType].length) {
+      const timer = setTimeout(() => {
+        setStep(step + 1)
+      }, 3000)
+      return () => clearTimeout(timer)
+    } else {
+      setShowContinue(true)
+    }
+  }, [step, experienceType, experiences])
 
   return (
-    <Card className="w-full bg-slate-800 text-white border-slate-700">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold text-amber-500">Sakaratul Mawt (Moment of Death)</CardTitle>
-        <CardDescription className="text-slate-300">
-          The moment when the soul leaves the body, marking the transition to the afterlife
-        </CardDescription>
-      </CardHeader>
+    <div
+      className={`relative w-full min-h-[500px] rounded-lg p-6 ${backgrounds[experienceType]} flex flex-col items-center justify-center`}
+    >
+      <h2 className="text-2xl font-bold text-white mb-8">The Experience of Death</h2>
 
-      <CardContent className="space-y-6">
-        <div className="flex justify-between items-center">
-          <Button variant="ghost" size="sm" onClick={() => setShowInfo(!showInfo)}>
-            <Info className="h-4 w-4 mr-1" /> Info
-          </Button>
-          <div className="w-64">
-            <ImanOMeter percentage={imanPercentage} size="sm" />
-          </div>
-        </div>
+      <div className="w-full max-w-md mb-8">
+        <ImanOMeter percentage={imanPercentage} size="md" />
+      </div>
 
-        {showInfo && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="bg-slate-700 p-4 rounded-md"
-          >
-            <p className="text-sm text-slate-200">
-              In Islamic belief, the experience of death differs for believers and disbelievers. For the believer, death
-              is eased and angels of mercy come with good news. For the disbeliever, death is difficult and angels with
-              severe faces come.
-            </p>
-            <p className="text-sm text-slate-200 mt-2">
-              The soul is gently drawn out for the believer like a drop of water from a water skin, while for the
-              disbeliever, it is harshly pulled like a thorny branch being pulled through wet wool.
-            </p>
-            <p className="text-sm text-slate-200 mt-2">
-              <span className="text-amber-400 font-medium">Interactive Feature:</span> Click on the icons in the scene
-              to learn more about specific aspects of death from Islamic sources.
-            </p>
+      <div className="relative w-full h-64 flex items-center justify-center">
+        <AnimatePresence mode="wait">
+          {step > 0 && step <= experiences[experienceType].length && (
+            <motion.div
+              key={step}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+              className={`text-center p-6 rounded-lg bg-slate-800/80 backdrop-blur-sm ${colors[experienceType]} max-w-md`}
+            >
+              <p className="text-lg">{experiences[experienceType][step - 1]}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <AnimatePresence>
+        {showContinue && (
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }}>
+            <Button onClick={onContinue} className="mt-8 bg-amber-600 hover:bg-amber-700">
+              Continue to Next Stage
+            </Button>
           </motion.div>
         )}
-
-        <Tabs defaultValue="believer" value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid grid-cols-2 bg-slate-700 mb-4">
-            <TabsTrigger value="believer" className="data-[state=active]:bg-blue-700 data-[state=active]:text-white">
-              Believer's Experience
-            </TabsTrigger>
-            <TabsTrigger value="disbeliever" className="data-[state=active]:bg-red-800 data-[state=active]:text-white">
-              Disbeliever's Experience
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="believer" className="mt-0">
-            <SakaratulMawtScene state="believer" intensity={intensity} interactive={true} />
-
-            <div className="mt-4 bg-slate-700 p-4 rounded-md">
-              <h3 className="font-semibold text-blue-400 mb-2">The Believer at Death</h3>
-              <p className="text-sm text-slate-300">
-                For the believer, death is eased. Angels of mercy come with white shrouds and good news of Allah's
-                pleasure and Paradise. The soul comes out easily like a drop of water flowing from a water skin.
-              </p>
-              <p className="text-xs text-slate-400 italic mt-2">
-                "Those whose lives the angels take while they are in a pious state, saying to them: Peace be upon you,
-                enter Paradise for what you used to do."
-                <br />— Quran 16:32
-              </p>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="disbeliever" className="mt-0">
-            <SakaratulMawtScene state="disbeliever" intensity={intensity} interactive={true} />
-
-            <div className="mt-4 bg-slate-700 p-4 rounded-md">
-              <h3 className="font-semibold text-red-400 mb-2">The Disbeliever at Death</h3>
-              <p className="text-sm text-slate-300">
-                For the disbeliever, death is difficult. Angels with severe faces come, and the soul is extracted
-                harshly, like a thorny branch being pulled through wet wool. They receive news of Allah's anger and
-                punishment.
-              </p>
-              <p className="text-xs text-slate-400 italic mt-2">
-                "And if you could see when the angels take the souls of those who disbelieved, striking their faces and
-                their backs and [saying], 'Taste the punishment of the Burning Fire.'"
-                <br />— Quran 8:50
-              </p>
-            </div>
-          </TabsContent>
-        </Tabs>
-      </CardContent>
-
-      <CardFooter className="flex justify-between">
-        {onBack && (
-          <Button variant="outline" onClick={onBack} className="text-slate-300">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back
-          </Button>
-        )}
-        <Button onClick={onContinue} className="bg-amber-600 hover:bg-amber-700 text-white ml-auto">
-          Continue <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
-      </CardFooter>
-    </Card>
+      </AnimatePresence>
+    </div>
   )
 }

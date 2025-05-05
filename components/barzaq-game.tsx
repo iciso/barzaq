@@ -1,10 +1,11 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { questions } from "@/lib/questions"
 import { afterlifeStages } from "@/lib/stages"
 import type { GameState, AfterlifeStage } from "@/lib/types"
 import { QuestionScreen } from "@/components/question-screen"
+import { ChatQuestionScreen } from "@/components/chat-question-screen"
 import { ResultScreen } from "@/components/result-screen"
 import { StageScreen } from "@/components/stage-screen"
 import { AudioController } from "@/components/audio-controller"
@@ -22,7 +23,6 @@ export function BarzaqGame() {
   const [gameState, setGameState] = useState<GameState>("stage")
   const [currentStage, setCurrentStage] = useState<AfterlifeStage>("death")
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
-  const [barakahPoints, setBarakahPoints] = useState(0)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [graveState, setGraveState] = useState<"neutral" | "expanded" | "constricted">("neutral")
   const [lightLevel, setLightLevel] = useState<"dark" | "dim" | "light">("dim")
@@ -31,16 +31,8 @@ export function BarzaqGame() {
   const [showDeathExperience, setShowDeathExperience] = useState(false)
   const [showSakaratulMawtSplash, setShowSakaratulMawtSplash] = useState(true)
   const [showComparison, setShowComparison] = useState(false)
-  const [logoLoaded, setLogoLoaded] = useState(false)
   const [imanPercentage, setImanPercentage] = useState(50) // Default to 50%
-
-  // Check if logo loads correctly
-  useEffect(() => {
-    const img = new Image()
-    img.src = "/logo.png"
-    img.onload = () => setLogoLoaded(true)
-    img.onerror = () => setLogoLoaded(false)
-  }, [])
+  const [useChatInterface, setUseChatInterface] = useState(true) // Enable chat interface by default
 
   // Filter questions for the current stage
   const stageQuestions = questions.filter((q) => q.stage === currentStage)
@@ -53,13 +45,6 @@ export function BarzaqGame() {
 
   // Calculate total possible points
   const totalPossiblePoints = questions.reduce((sum, q) => sum + q.points, 0)
-
-  // Start the game
-  const startGame = () => {
-    // This function is no longer needed as we start with the splash screen
-    // Keeping it for potential future use
-    setShowSakaratulMawtSplash(true)
-  }
 
   // Handle splash screen completion
   const handleSplashScreenContinue = () => {
@@ -146,7 +131,6 @@ export function BarzaqGame() {
     setGameState("stage")
     setCurrentStage("death")
     setCurrentQuestionIndex(0)
-    setBarakahPoints(0)
     setImanPercentage(50) // Reset to default 50%
     setAnswers({})
     setGraveState("neutral")
@@ -164,6 +148,11 @@ export function BarzaqGame() {
   // Change question count
   const handleChangeQuestionCount = (count: number) => {
     setQuestionCount(count)
+  }
+
+  // Toggle chat interface
+  const toggleChatInterface = () => {
+    setUseChatInterface((prev) => !prev)
   }
 
   return (
@@ -185,6 +174,8 @@ export function BarzaqGame() {
         questionCount={questionCount}
         onChangeQuestionCount={handleChangeQuestionCount}
         maxQuestions={questions.length}
+        useChatInterface={useChatInterface}
+        onToggleChatInterface={toggleChatInterface}
       />
 
       {/* Journey map */}
@@ -196,13 +187,13 @@ export function BarzaqGame() {
       <VisualEffects graveState={graveState} lightLevel={lightLevel} />
 
       {/* Progress tracker */}
-      {gameState === "question" && (
+      {gameState === "question" && !useChatInterface && (
         <ProgressTracker
           currentQuestion={currentQuestionIndex + 1}
           totalQuestions={stageQuestions.length}
           answers={answers}
           questions={questions}
-          barakahPoints={barakahPoints}
+          imanPercentage={imanPercentage}
           totalPossiblePoints={totalPossiblePoints}
         />
       )}
@@ -229,15 +220,26 @@ export function BarzaqGame() {
         <StageScreen stage={stageInfo} onContinue={handleStageContinue} />
       )}
 
-      {gameState === "question" && currentQuestion && (
-        <QuestionScreen
-          question={currentQuestion}
-          questionNumber={currentQuestionIndex + 1}
-          totalQuestions={stageQuestions.length}
-          onAnswer={answerQuestion}
-          imanPercentage={imanPercentage}
-        />
-      )}
+      {gameState === "question" &&
+        currentQuestion &&
+        (useChatInterface ? (
+          <ChatQuestionScreen
+            question={currentQuestion}
+            questionNumber={currentQuestionIndex + 1}
+            totalQuestions={stageQuestions.length}
+            onAnswer={answerQuestion}
+            imanPercentage={imanPercentage}
+            soundEnabled={soundEnabled}
+          />
+        ) : (
+          <QuestionScreen
+            question={currentQuestion}
+            questionNumber={currentQuestionIndex + 1}
+            totalQuestions={stageQuestions.length}
+            onAnswer={answerQuestion}
+            imanPercentage={imanPercentage}
+          />
+        ))}
 
       {gameState === "result" && (
         <>
