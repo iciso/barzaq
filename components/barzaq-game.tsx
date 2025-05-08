@@ -9,6 +9,7 @@ import { SakaratulMawtScene } from "./sakaratul-mawt-scene"
 import { SakaratulMawtSplashScreen } from "./sakaratul-mawt-splash-screen"
 import { SoulJourneySplashScreen } from "./soul-journey-splash-screen"
 import { QuestioningSplashScreen } from "./questioning-splash-screen"
+import { BarzaqLifeSplashScreen } from "./barzaq-life-splash-screen"
 import { StageComparisonView } from "./stage-comparison-view"
 import { ImanCheck } from "./iman-check"
 import { TransitionLoader } from "./transition-loader"
@@ -129,6 +130,8 @@ export function BarzaqGame() {
         return <SoulJourneySplashScreen onComplete={handleSplashComplete} />
       case "questioning":
         return <QuestioningSplashScreen onComplete={handleSplashComplete} />
+      case "barzaq_life":
+        return <BarzaqLifeSplashScreen onComplete={handleSplashComplete} />
       default:
         return (
           <div className="p-8 bg-white rounded-lg shadow-lg max-w-4xl mx-auto">
