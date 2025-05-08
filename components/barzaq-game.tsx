@@ -1,259 +1,268 @@
 "use client"
 
-import { useState } from "react"
-import { questions } from "@/lib/questions"
+import { useState, useEffect } from "react"
+import { IntroScreen } from "./intro-screen"
+import { ResultScreen } from "./result-screen"
 import { afterlifeStages } from "@/lib/stages"
-import type { GameState, AfterlifeStage } from "@/lib/types"
-import { QuestionScreen } from "@/components/question-screen"
-import { ChatQuestionScreen } from "@/components/chat-question-screen"
-import { ResultScreen } from "@/components/result-screen"
-import { StageScreen } from "@/components/stage-screen"
-import { AudioController } from "@/components/audio-controller"
-import { VisualEffects } from "@/components/visual-effects"
-import { EducationalModal } from "@/components/educational-modal"
-import { SettingsModal } from "@/components/settings-modal"
-import { JourneyMap } from "@/components/journey-map"
-import { ProgressTracker } from "@/components/progress-tracker"
-import { DestinationVisualization } from "@/components/destination-visualization"
-import { DeathExperienceScene } from "@/components/death-experience-scene"
-import { SakaratulMawtSplashScreen } from "@/components/sakaratul-mawt-splash-screen"
-import { StageComparisonView } from "@/components/stage-comparison-view"
+import { questions } from "@/lib/questions"
+import { SakaratulMawtScene } from "./sakaratul-mawt-scene"
+import { SakaratulMawtSplashScreen } from "./sakaratul-mawt-splash-screen"
+import { SoulJourneySplashScreen } from "./soul-journey-splash-screen"
+import { StageComparisonView } from "./stage-comparison-view"
+import { KnowledgeCheck } from "./knowledge-check"
+import { TransitionLoader } from "./transition-loader"
+import type { GameState } from "@/lib/types"
 
 export function BarzaqGame() {
-  const [gameState, setGameState] = useState<GameState>("stage")
-  const [currentStage, setCurrentStage] = useState<AfterlifeStage>("death")
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
+  const [gameState, setGameState] = useState<GameState>("intro")
+  const [currentStageIndex, setCurrentStageIndex] = useState(0)
+  const [currentSubStage, setCurrentSubStage] = useState<
+    "splash" | "visualization" | "exploration" | "questions" | "comparison"
+  >("splash")
+  const [score, setScore] = useState(0)
   const [answers, setAnswers] = useState<Record<number, string>>({})
-  const [graveState, setGraveState] = useState<"neutral" | "expanded" | "constricted">("neutral")
-  const [lightLevel, setLightLevel] = useState<"dark" | "dim" | "light">("dim")
-  const [soundEnabled, setSoundEnabled] = useState(false)
-  const [questionCount, setQuestionCount] = useState(10)
-  const [showDeathExperience, setShowDeathExperience] = useState(false)
-  const [showSakaratulMawtSplash, setShowSakaratulMawtSplash] = useState(true)
+  const [imanPercentage, setImanPercentage] = useState(50)
+  const [isLoading, setIsLoading] = useState(false)
   const [showComparison, setShowComparison] = useState(false)
-  const [imanPercentage, setImanPercentage] = useState(50) // Default to 50%
-  const [useChatInterface, setUseChatInterface] = useState(true) // Enable chat interface by default
+  const [showDevTools, setShowDevTools] = useState(false)
+
+  const currentStage = afterlifeStages[currentStageIndex]
 
   // Filter questions for the current stage
-  const stageQuestions = questions.filter((q) => q.stage === currentStage)
+  const stageQuestions = questions.filter((q) => q.stage === currentStage.id)
 
-  // Get current question
-  const currentQuestion = stageQuestions[currentQuestionIndex]
+  // Add keyboard shortcut to show dev tools
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Press 'D' key to toggle dev tools
+      if (e.key === "d" || e.key === "D") {
+        setShowDevTools((prev) => !prev)
+      }
+    }
 
-  // Get current stage info
-  const stageInfo = afterlifeStages.find((s) => s.id === currentStage)
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [])
 
-  // Calculate total possible points
-  const totalPossiblePoints = questions.reduce((sum, q) => sum + q.points, 0)
+  // Handle starting the game from intro
+  const handleStartGame = () => {
+    setGameState("stage")
+    setCurrentStageIndex(0)
+    setCurrentSubStage("splash")
+  }
 
   // Handle splash screen completion
-  const handleSplashScreenContinue = () => {
-    setShowSakaratulMawtSplash(false)
-    setShowComparison(true)
+  const handleSplashComplete = () => {
+    setCurrentSubStage("visualization")
   }
 
-  // Handle comparison view completion
-  const handleComparisonContinue = () => {
-    setShowComparison(false)
-    setShowDeathExperience(true)
+  // Handle visualization completion
+  const handleVisualizationComplete = () => {
+    setCurrentSubStage("exploration")
   }
 
-  // Handle comparison view back button
-  const handleComparisonBack = () => {
-    setShowComparison(false)
-    setShowSakaratulMawtSplash(true)
+  // Handle exploration completion
+  const handleExplorationComplete = () => {
+    setCurrentSubStage("questions")
   }
 
-  // Handle death experience completion
-  const handleDeathExperienceContinue = () => {
-    setShowDeathExperience(false)
-    setGameState("stage")
-  }
-
-  // Handle stage completion
-  const handleStageContinue = () => {
-    setGameState("question")
-  }
-
-  // Handle question answer
-  const answerQuestion = (questionId: number, answer: string) => {
-    const question = questions.find((q) => q.id === questionId)
-    const isCorrect = question?.correctAnswer === answer
-
-    // Update answers record
+  // Handle answering questions
+  const handleAnswerQuestion = (questionId: number, answer: string, isCorrect: boolean) => {
     setAnswers((prev) => ({
       ...prev,
       [questionId]: answer,
     }))
 
-    // Update iman percentage
-    if (isCorrect && question) {
-      setImanPercentage((prev) => Math.min(100, prev + 5)) // Increase iman by 5% for correct answers
-
-      // Improve grave conditions for higher iman
-      if (imanPercentage > 70) {
-        setGraveState("expanded")
-        setLightLevel("light")
-      } else if (imanPercentage > 40) {
-        setLightLevel("dim")
-      }
+    if (isCorrect) {
+      setScore((prev) => prev + 1)
+      setImanPercentage((prev) => Math.min(prev + 5, 100))
     } else {
-      setImanPercentage((prev) => Math.max(0, prev - 5)) // Decrease iman by 5% for incorrect answers
-
-      // Worsen grave conditions for lower iman
-      if (imanPercentage < 30) {
-        setGraveState("constricted")
-        setLightLevel("dark")
-      }
+      setImanPercentage((prev) => Math.max(prev - 3, 0))
     }
+  }
 
-    // Move to next question or next stage
-    if (currentQuestionIndex < stageQuestions.length - 1) {
-      setCurrentQuestionIndex((prev) => prev + 1)
-    } else {
-      // Move to next stage or end game
-      const currentStageIndex = afterlifeStages.findIndex((s) => s.id === currentStage)
+  // Handle completing questions
+  const handleQuestionsComplete = () => {
+    setShowComparison(true)
+    setCurrentSubStage("comparison")
+  }
 
+  // Handle comparison view completion
+  const handleComparisonComplete = () => {
+    setIsLoading(true)
+
+    setTimeout(() => {
       if (currentStageIndex < afterlifeStages.length - 1) {
-        // Move to next stage
-        setCurrentStage(afterlifeStages[currentStageIndex + 1].id)
-        setCurrentQuestionIndex(0)
-        setGameState("stage")
+        setCurrentStageIndex((prev) => prev + 1)
+        setCurrentSubStage("splash")
+        setShowComparison(false)
       } else {
-        // End game
         setGameState("result")
       }
+      setIsLoading(false)
+    }, 1000)
+  }
+
+  // Development function to skip to a specific stage
+  const skipToStage = (stageIndex: number) => {
+    setCurrentStageIndex(stageIndex)
+    setCurrentSubStage("splash")
+    setShowComparison(false)
+    setGameState("stage")
+  }
+
+  // Render the appropriate splash screen based on the current stage
+  const renderSplashScreen = () => {
+    switch (currentStage.id) {
+      case "death":
+        return <SakaratulMawtSplashScreen onComplete={handleSplashComplete} />
+      case "soul_journey":
+        return <SoulJourneySplashScreen onComplete={handleSplashComplete} />
+      default:
+        return (
+          <div className="p-8 bg-white rounded-lg shadow-lg max-w-4xl mx-auto">
+            <h2 className="text-2xl font-bold mb-4">{currentStage.title} Splash Screen</h2>
+            <p className="mb-4">{currentStage.longDescription}</p>
+            <button
+              onClick={handleSplashComplete}
+              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Continue
+            </button>
+          </div>
+        )
     }
   }
 
-  // Restart the game
-  const restartGame = () => {
-    setGameState("stage")
-    setCurrentStage("death")
-    setCurrentQuestionIndex(0)
-    setImanPercentage(50) // Reset to default 50%
-    setAnswers({})
-    setGraveState("neutral")
-    setLightLevel("dim")
-    setShowDeathExperience(false)
-    setShowComparison(false)
-    setShowSakaratulMawtSplash(true)
+  // Render the appropriate visualization based on the current stage
+  const renderVisualization = () => {
+    switch (currentStage.id) {
+      case "death":
+        return <SakaratulMawtScene onComplete={handleVisualizationComplete} />
+      // Add more visualizations for other stages as they are developed
+      default:
+        return (
+          <div className="p-8 bg-white rounded-lg shadow-lg max-w-4xl mx-auto">
+            <h2 className="text-2xl font-bold mb-4">{currentStage.title} Visualization</h2>
+            <p className="mb-4">Visualization for this stage is under development.</p>
+            <button
+              onClick={handleVisualizationComplete}
+              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Continue to Exploration
+            </button>
+          </div>
+        )
+    }
   }
 
-  // Toggle sound
-  const toggleSound = () => {
-    setSoundEnabled((prev) => !prev)
+  // Render the appropriate exploration content based on the current stage
+  const renderExploration = () => {
+    return (
+      <div className="p-8 bg-white rounded-lg shadow-lg max-w-4xl mx-auto">
+        <h2 className="text-2xl font-bold mb-4">Explore {currentStage.title}</h2>
+        <p className="mb-4">
+          Take time to explore and understand the concepts of this stage before proceeding to the knowledge check.
+        </p>
+        <button
+          onClick={handleExplorationComplete}
+          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+        >
+          Continue to Knowledge Check
+        </button>
+      </div>
+    )
   }
 
-  // Change question count
-  const handleChangeQuestionCount = (count: number) => {
-    setQuestionCount(count)
-  }
+  // Render the game content based on the current state
+  const renderGameContent = () => {
+    if (isLoading) {
+      return <TransitionLoader />
+    }
 
-  // Toggle chat interface
-  const toggleChatInterface = () => {
-    setUseChatInterface((prev) => !prev)
+    switch (gameState) {
+      case "intro":
+        return <IntroScreen onStart={handleStartGame} />
+
+      case "stage":
+        if (showComparison) {
+          return (
+            <StageComparisonView
+              stage={currentStage.id}
+              imanPercentage={imanPercentage}
+              onContinue={handleComparisonComplete}
+            />
+          )
+        }
+
+        switch (currentSubStage) {
+          case "splash":
+            return renderSplashScreen()
+          case "visualization":
+            return renderVisualization()
+          case "exploration":
+            return renderExploration()
+          case "questions":
+            return (
+              <KnowledgeCheck
+                questions={stageQuestions}
+                onAnswer={handleAnswerQuestion}
+                onComplete={handleQuestionsComplete}
+                imanPercentage={imanPercentage}
+              />
+            )
+          default:
+            return null
+        }
+
+      case "result":
+        return (
+          <ResultScreen
+            score={score}
+            totalQuestions={questions.length}
+            imanPercentage={imanPercentage}
+            onRestart={() => {
+              setGameState("intro")
+              setCurrentStageIndex(0)
+              setScore(0)
+              setAnswers({})
+              setImanPercentage(50)
+            }}
+          />
+        )
+
+      default:
+        return null
+    }
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-4 relative">
-      <div className="mb-6 text-center">
-        <h1 className="text-3xl font-bold text-amber-500">BARZAQ</h1>
-        <p className="text-slate-300">The Islamic Afterlife Journey</p>
-      </div>
-      {/* Audio controller */}
-      <AudioController enableSound={soundEnabled} onToggleSound={toggleSound} />
+    <div className="min-h-screen bg-slate-50 flex flex-col">
+      <div className="flex-1 container mx-auto py-8 px-4">
+        {renderGameContent()}
 
-      {/* Educational modal */}
-      <EducationalModal />
-
-      {/* Settings modal */}
-      <SettingsModal
-        soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
-        questionCount={questionCount}
-        onChangeQuestionCount={handleChangeQuestionCount}
-        maxQuestions={questions.length}
-        useChatInterface={useChatInterface}
-        onToggleChatInterface={toggleChatInterface}
-      />
-
-      {/* Journey map */}
-      {gameState !== "intro" && !showDeathExperience && !showSakaratulMawtSplash && !showComparison && (
-        <JourneyMap currentStage={currentStage} />
-      )}
-
-      {/* Visual effects layer */}
-      <VisualEffects graveState={graveState} lightLevel={lightLevel} />
-
-      {/* Progress tracker */}
-      {gameState === "question" && !useChatInterface && (
-        <ProgressTracker
-          currentQuestion={currentQuestionIndex + 1}
-          totalQuestions={stageQuestions.length}
-          answers={answers}
-          questions={questions}
-          imanPercentage={imanPercentage}
-          totalPossiblePoints={totalPossiblePoints}
-        />
-      )}
-
-      {/* Game screens */}
-      {showSakaratulMawtSplash && (
-        <SakaratulMawtSplashScreen onContinue={handleSplashScreenContinue} isFirstScreen={true} />
-      )}
-
-      {showComparison && (
-        <StageComparisonView
-          stage={currentStage}
-          onContinue={handleComparisonContinue}
-          onBack={handleComparisonBack}
-          imanPercentage={imanPercentage}
-        />
-      )}
-
-      {showDeathExperience && (
-        <DeathExperienceScene imanPercentage={imanPercentage} onContinue={handleDeathExperienceContinue} />
-      )}
-
-      {gameState === "stage" && stageInfo && !showSakaratulMawtSplash && !showDeathExperience && !showComparison && (
-        <StageScreen stage={stageInfo} onContinue={handleStageContinue} />
-      )}
-
-      {gameState === "question" &&
-        currentQuestion &&
-        (useChatInterface ? (
-          <ChatQuestionScreen
-            question={currentQuestion}
-            questionNumber={currentQuestionIndex + 1}
-            totalQuestions={stageQuestions.length}
-            onAnswer={answerQuestion}
-            imanPercentage={imanPercentage}
-            soundEnabled={soundEnabled}
-          />
-        ) : (
-          <QuestionScreen
-            question={currentQuestion}
-            questionNumber={currentQuestionIndex + 1}
-            totalQuestions={stageQuestions.length}
-            onAnswer={answerQuestion}
-            imanPercentage={imanPercentage}
-          />
-        ))}
-
-      {gameState === "result" && (
-        <>
-          <ResultScreen
-            imanPercentage={imanPercentage}
-            answers={answers}
-            questions={questions}
-            onRestart={restartGame}
-          />
-          <div className="mt-6">
-            <DestinationVisualization score={imanPercentage} onClose={restartGame} />
+        {/* Developer Tools Panel - Press 'D' key to show/hide */}
+        {showDevTools && (
+          <div className="fixed bottom-0 left-0 right-0 bg-gray-800 text-white p-4 z-50">
+            <div className="container mx-auto">
+              <h3 className="text-lg font-bold mb-2">Developer Tools</h3>
+              <div className="flex flex-wrap gap-2">
+                {afterlifeStages.map((stage, index) => (
+                  <button
+                    key={stage.id}
+                    onClick={() => skipToStage(index)}
+                    className={`px-3 py-1 rounded text-sm ${
+                      currentStageIndex === index ? "bg-blue-600" : "bg-gray-600"
+                    }`}
+                  >
+                    Skip to {stage.title}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-        </>
-      )}
+        )}
+      </div>
     </div>
   )
 }

@@ -23,6 +23,8 @@ interface SettingsModalProps {
   maxQuestions: number
   useChatInterface?: boolean
   onToggleChatInterface?: () => void
+  showSplashScreens?: boolean
+  onToggleSplashScreens?: () => void
 }
 
 export function SettingsModal({
@@ -33,6 +35,8 @@ export function SettingsModal({
   maxQuestions,
   useChatInterface = true,
   onToggleChatInterface,
+  showSplashScreens = true,
+  onToggleSplashScreens,
 }: SettingsModalProps) {
   const [open, setOpen] = useState(false)
 
@@ -96,14 +100,31 @@ export function SettingsModal({
 
           {/* Chat Interface Toggle */}
           {onToggleChatInterface && (
-            <div className="space-y-2">
-              <div className="font-medium">Chat Interface</div>
-              <div className="flex items-center justify-between">
-                <Label htmlFor="chat-interface" className="text-sm text-slate-400">
-                  Use chat-style question interface
-                </Label>
-                <Switch id="chat-interface" checked={useChatInterface} onCheckedChange={onToggleChatInterface} />
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label className="text-base">Chat Interface</Label>
+                <p className="text-sm text-slate-400">Use chat-style question interface</p>
               </div>
+              <Switch
+                checked={useChatInterface}
+                onCheckedChange={onToggleChatInterface}
+                className="data-[state=checked]:bg-amber-600"
+              />
+            </div>
+          )}
+
+          {/* Splash Screens Toggle */}
+          {onToggleSplashScreens && (
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label className="text-base">Splash Screens</Label>
+                <p className="text-sm text-slate-400">Show educational splash screens between stages</p>
+              </div>
+              <Switch
+                checked={showSplashScreens}
+                onCheckedChange={onToggleSplashScreens}
+                className="data-[state=checked]:bg-amber-600"
+              />
             </div>
           )}
         </div>

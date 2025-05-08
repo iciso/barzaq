@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { SakaratulMawtScene } from "@/components/sakaratul-mawt-scene"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowRight, Info, BookOpen, Users, Heart, Feather, MessageCircle, Clock, HelpCircle, X } from "lucide-react"
-import { TransitionLoader } from "./transition-loader"
+import { KnowledgeCheck } from "./knowledge-check"
 
 interface SakaratulMawtSplashScreenProps {
   onContinue: () => void
@@ -20,7 +20,7 @@ export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }:
   const [hasExplored, setHasExplored] = useState(false)
   const [showHint, setShowHint] = useState(false)
   const [showWelcomeTitle, setShowWelcomeTitle] = useState(isFirstScreen)
-  const [showTransitionLoader, setShowTransitionLoader] = useState(false)
+  const [showKnowledgeCheck, setShowKnowledgeCheck] = useState(false)
 
   useEffect(() => {
     // Show hint after 10 seconds if user hasn't explored any topics
@@ -53,18 +53,65 @@ export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }:
   // Add this function to handle the button click
   const handleBeginJourney = () => {
     if (isFirstScreen) {
-      setShowTransitionLoader(true)
-    } else {
-      onContinue()
+      setShowWelcomeTitle(false)
     }
+    onContinue()
   }
 
-  // Handle transition loader completion
-  const handleTransitionComplete = () => {
-    setShowTransitionLoader(false)
-    setShowWelcomeTitle(false)
-    onContinue() // Call the onContinue prop to move to the next screen
+  const handleTestKnowledge = () => {
+    setShowKnowledgeCheck(true)
   }
+
+  const handleKnowledgeCheckComplete = (score: number) => {
+    // Update the iman percentage based on knowledge check performance
+    const imanBoost = Math.floor(score / 10) // Convert score to a small iman boost
+
+    // We'll pass this information to the parent component
+    setShowKnowledgeCheck(false)
+
+    // Instead of directly calling onContinue, we'll call handleBeginJourney
+    // which will show the transition and then the comparison view
+    handleBeginJourney()
+  }
+
+  // Sample knowledge check questions
+  const knowledgeCheckQuestions = [
+    {
+      question: "What is Sakaratul Mawt?",
+      options: [
+        "The moment when the soul enters the body",
+        "The agony or pangs of death when the soul leaves the body",
+        "The questioning in the grave",
+        "The Day of Judgment",
+      ],
+      correctAnswer: 1,
+      explanation: "Sakaratul Mawt refers to the agony or pangs of death - the moments when the soul leaves the body.",
+    },
+    {
+      question: "How do angels appear to a believer at the time of death?",
+      options: [
+        "With severe faces and dark forms",
+        "They don't appear at all",
+        "With bright faces and white shrouds",
+        "In human form only",
+      ],
+      correctAnswer: 2,
+      explanation:
+        "For the believer, angels of mercy come with white shrouds and good news. Their faces are bright and they bring tidings of Allah's pleasure and Paradise.",
+    },
+    {
+      question: "What is the significance of the last words in Islam?",
+      options: [
+        "They have no special significance",
+        "They determine how long one stays in the grave",
+        "They should be the testimony of faith (Shahada)",
+        "They must be in Arabic to be valid",
+      ],
+      correctAnswer: 2,
+      explanation:
+        "The Prophet Muhammad (PBUH) taught that whoever's last words are the testimony of faith (La ilaha illa Allah) will enter Paradise.",
+    },
+  ]
 
   // Topics with their content - now with different content for believer vs disbeliever
   const topics = {
@@ -461,152 +508,183 @@ export function SakaratulMawtSplashScreen({ onContinue, isFirstScreen = false }:
   }
 
   // Show the transition loader if needed
-  if (showTransitionLoader) {
-    return <TransitionLoader onComplete={handleTransitionComplete} />
-  }
+  // Remove this entire block:
+  // if (showTransitionLoader) {
+  //   return <TransitionLoader onComplete={handleTransitionComplete} />
+  // }
 
   return (
     <Card className="w-full bg-slate-800 text-white border-slate-700 pt-4">
-      <CardHeader className="text-center">
-        {showWelcomeTitle ? (
-          <>
-            <CardTitle className="text-3xl font-bold text-amber-500">Welcome to Barzaq</CardTitle>
-            <CardDescription className="text-slate-300 text-lg">
-              An Islamic Journey Through the Afterlife
-            </CardDescription>
-          </>
-        ) : (
-          <>
-            <CardTitle className="text-2xl font-bold text-amber-500">Sakaratul Mawt (Moment of Death)</CardTitle>
-            <CardDescription className="text-slate-300">
-              Explore the Islamic understanding of death and prepare for the journey ahead
-            </CardDescription>
-          </>
-        )}
-      </CardHeader>
+      {showKnowledgeCheck ? (
+        <KnowledgeCheck
+          questions={knowledgeCheckQuestions}
+          onComplete={handleKnowledgeCheckComplete}
+          stage="Moment of Death"
+          soundEnabled={false}
+          initialImanPercentage={50} // Default starting value
+        />
+      ) : (
+        <>
+          <CardHeader className="text-center">
+            {showWelcomeTitle ? (
+              <>
+                <CardTitle className="text-3xl font-bold text-amber-500">Welcome to Barzaq</CardTitle>
+                <CardDescription className="text-slate-300 text-lg">
+                  An Islamic Journey Through the Afterlife
+                </CardDescription>
+              </>
+            ) : (
+              <>
+                <CardTitle className="text-2xl font-bold text-amber-500">Sakaratul Mawt (Moment of Death)</CardTitle>
+                <CardDescription className="text-slate-300">
+                  Explore the Islamic understanding of death and prepare for the journey ahead
+                </CardDescription>
+              </>
+            )}
+          </CardHeader>
 
-      <CardContent className="space-y-6 relative">
-        {isFirstScreen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 bg-slate-700 p-4 rounded-md">
-            <h3 className="font-semibold text-amber-400 mb-2">Begin Your Journey</h3>
-            <p className="text-sm text-slate-300 mb-3">
-              This educational game is based on authentic Islamic teachings about the afterlife journey. You will
-              explore the stages from death to final destination, answering questions based on Islamic knowledge.
-            </p>
-            <div className="pl-4 border-l-4 border-amber-500/50 my-4">
-              <p className="text-right font-arabic text-base text-amber-300/80 leading-relaxed" dir="rtl">
-                كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً ۖ وَإِلَيْنَا تُرْجَعُونَ
-              </p>
-              <p className="text-sm italic mt-2">
-                "Every soul will taste death. And We test you with evil and with good as trial; and to Us you will be
-                returned."
-                <br />— Quran 21:35
-              </p>
-            </div>
-          </motion.div>
-        )}
-        <Tabs defaultValue="believer" value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid grid-cols-2 bg-slate-700 mb-4">
-            <TabsTrigger value="believer" className="data-[state=active]:bg-blue-700 data-[state=active]:text-white">
-              Believer's Experience
-            </TabsTrigger>
-            <TabsTrigger value="disbeliever" className="data-[state=active]:bg-red-800 data-[state=active]:text-white">
-              Disbeliever's Experience
-            </TabsTrigger>
-          </TabsList>
-
-          <div className="relative">
-            <TabsContent value="believer" className="mt-0">
-              <SakaratulMawtScene state="believer" intensity="medium" interactive={false} />
-            </TabsContent>
-
-            <TabsContent value="disbeliever" className="mt-0">
-              <SakaratulMawtScene state="disbeliever" intensity="medium" interactive={false} />
-            </TabsContent>
-
-            {/* Interactive topic buttons */}
-            {Object.entries(topics).map(([key, topic]) => (
-              <div key={key} className={`absolute ${topic.position} z-20`}>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className={`rounded-full bg-slate-800/80 border-amber-500/50 hover:bg-slate-700/80 ${selectedTopic === key ? "ring-2 ring-amber-500" : ""}`}
-                  onClick={() => setSelectedTopic(key)}
+          <CardContent className="space-y-6 relative">
+            {isFirstScreen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="mb-6 bg-slate-700 p-4 rounded-md"
+              >
+                <h3 className="font-semibold text-amber-400 mb-2">Begin Your Journey</h3>
+                <p className="text-sm text-slate-300 mb-3">
+                  This educational game is based on authentic Islamic teachings about the afterlife journey. You will
+                  explore the stages from death to final destination, answering questions based on Islamic knowledge.
+                </p>
+                <div className="pl-4 border-l-4 border-amber-500/50 my-4">
+                  <p className="text-right font-arabic text-base text-amber-300/80 leading-relaxed" dir="rtl">
+                    كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً ۖ وَإِلَيْنَا تُرْجَعُونَ
+                  </p>
+                  <p className="text-sm italic mt-2">
+                    "Every soul will taste death. And We test you with evil and with good as trial; and to Us you will
+                    be returned."
+                    <br />— Quran 21:35
+                  </p>
+                </div>
+              </motion.div>
+            )}
+            <Tabs defaultValue="believer" value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid grid-cols-2 bg-slate-700 mb-4">
+                <TabsTrigger
+                  value="believer"
+                  className="data-[state=active]:bg-blue-700 data-[state=active]:text-white"
                 >
-                  {topic.icon}
-                </Button>
+                  Believer's Experience
+                </TabsTrigger>
+                <TabsTrigger
+                  value="disbeliever"
+                  className="data-[state=active]:bg-red-800 data-[state=active]:text-white"
+                >
+                  Disbeliever's Experience
+                </TabsTrigger>
+              </TabsList>
+
+              <div className="relative">
+                <TabsContent value="believer" className="mt-0">
+                  <SakaratulMawtScene state="believer" intensity="medium" interactive={false} />
+                </TabsContent>
+
+                <TabsContent value="disbeliever" className="mt-0">
+                  <SakaratulMawtScene state="disbeliever" intensity="medium" interactive={false} />
+                </TabsContent>
+
+                {/* Interactive topic buttons */}
+                {Object.entries(topics).map(([key, topic]) => (
+                  <div key={key} className={`absolute ${topic.position} z-20`}>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className={`rounded-full bg-slate-800/80 border-amber-500/50 hover:bg-slate-700/80 ${selectedTopic === key ? "ring-2 ring-amber-500" : ""}`}
+                      onClick={() => setSelectedTopic(key)}
+                    >
+                      {topic.icon}
+                    </Button>
+                  </div>
+                ))}
+
+                {/* Hint animation */}
+                <AnimatePresence>
+                  {showHint && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-amber-500/80 text-white px-4 py-2 rounded-lg text-center z-30"
+                    >
+                      <p>Click on the icons to learn more about death in Islam</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-            ))}
+            </Tabs>
 
-            {/* Hint animation */}
+            {/* Topic information panel */}
             <AnimatePresence>
-              {showHint && (
+              {selectedTopic && (
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-amber-500/80 text-white px-4 py-2 rounded-lg text-center z-30"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 20 }}
+                  className="bg-slate-700 p-4 rounded-md relative"
                 >
-                  <p>Click on the icons to learn more about death in Islam</p>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute top-2 right-2 h-6 w-6 text-slate-400 hover:text-white"
+                    onClick={() => setSelectedTopic(null)}
+                  >
+                    <X size={16} />
+                  </Button>
+
+                  <h3 className="font-semibold text-amber-400 mb-2">
+                    {topics[selectedTopic as keyof typeof topics].title}
+                  </h3>
+                  <div className="text-sm text-slate-300">{getTopicContent(selectedTopic)}</div>
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
-        </Tabs>
 
-        {/* Topic information panel */}
-        <AnimatePresence>
-          {selectedTopic && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              className="bg-slate-700 p-4 rounded-md relative"
-            >
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute top-2 right-2 h-6 w-6 text-slate-400 hover:text-white"
-                onClick={() => setSelectedTopic(null)}
-              >
-                <X size={16} />
-              </Button>
+            <div className="bg-slate-700/50 p-4 rounded-md">
+              <h3 className="font-semibold text-amber-400 mb-2">Prepare for Your Journey</h3>
+              <p className="text-sm text-slate-300">
+                Explore the topics above to learn about the Islamic understanding of death. This knowledge will help you
+                answer the questions in the upcoming stages and guide your journey through the afterlife.
+              </p>
+              <p className="text-sm text-slate-300 mt-2">
+                Remember that in Islam, death is not the end but a transition to the next phase of existence. How you
+                lived your life determines how you will experience death and what awaits you beyond.
+              </p>
+            </div>
+          </CardContent>
 
-              <h3 className="font-semibold text-amber-400 mb-2">
-                {topics[selectedTopic as keyof typeof topics].title}
-              </h3>
-              <div className="text-sm text-slate-300">{getTopicContent(selectedTopic)}</div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="bg-slate-700/50 p-4 rounded-md">
-          <h3 className="font-semibold text-amber-400 mb-2">Prepare for Your Journey</h3>
-          <p className="text-sm text-slate-300">
-            Explore the topics above to learn about the Islamic understanding of death. This knowledge will help you
-            answer the questions in the upcoming stages and guide your journey through the afterlife.
-          </p>
-          <p className="text-sm text-slate-300 mt-2">
-            Remember that in Islam, death is not the end but a transition to the next phase of existence. How you lived
-            your life determines how you will experience death and what awaits you beyond.
-          </p>
-        </div>
-      </CardContent>
-
-      <CardFooter className="flex justify-between">
-        <div className="text-sm text-slate-400">
-          {hasExplored
-            ? "You've explored some topics. Ready to continue?"
-            : "Explore the topics by clicking on the two tabs and their six attendant icons each to experience the Believer's and Disbeliever's status at death, before you continue the journey"}
-        </div>
-        <Button
-          onClick={handleBeginJourney}
-          className="bg-amber-600 hover:bg-amber-700 text-white"
-          disabled={!hasExplored}
-        >
-          {isFirstScreen ? "Begin the Journey" : "Continue to Questions"} <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
-      </CardFooter>
+          <CardFooter className="flex justify-between">
+            <div className="text-sm text-slate-400">
+              {hasExplored
+                ? "You've explored some topics. Ready to continue?"
+                : "Explore the topics by clicking on the two tabs and their six attendant icons each to experience the Believer's and Disbeliever's status at death, before you continue the journey"}
+            </div>
+            {hasExplored && (
+              <div className="flex gap-3">
+                <Button
+                  onClick={handleTestKnowledge}
+                  variant="outline"
+                  className="border-amber-500/50 text-amber-400 hover:bg-amber-500/10"
+                >
+                  Test Your Knowledge
+                </Button>
+                <Button onClick={handleBeginJourney} className="bg-amber-600 hover:bg-amber-700 text-white">
+                  {isFirstScreen ? "Begin the Journey" : "Continue to Questions"}{" "}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            )}
+          </CardFooter>
+        </>
+      )}
     </Card>
   )
 }
