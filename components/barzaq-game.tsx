@@ -9,9 +9,10 @@ import { SakaratulMawtScene } from "./sakaratul-mawt-scene"
 import { SakaratulMawtSplashScreen } from "./sakaratul-mawt-splash-screen"
 import { SoulJourneySplashScreen } from "./soul-journey-splash-screen"
 import { StageComparisonView } from "./stage-comparison-view"
-import { KnowledgeCheck } from "./knowledge-check"
+import { ImanCheck } from "./iman-check"
 import { TransitionLoader } from "./transition-loader"
 import type { GameState } from "@/lib/types"
+import { DebugPanel } from "./debug-panel"
 
 export function BarzaqGame() {
   const [gameState, setGameState] = useState<GameState>("intro")
@@ -53,7 +54,13 @@ export function BarzaqGame() {
 
   // Handle splash screen completion
   const handleSplashComplete = () => {
-    setCurrentSubStage("visualization")
+    setIsLoading(true)
+
+    // Skip directly to questions instead of visualization
+    setTimeout(() => {
+      setCurrentSubStage("questions")
+      setIsLoading(false)
+    }, 500)
   }
 
   // Handle visualization completion
@@ -82,7 +89,8 @@ export function BarzaqGame() {
   }
 
   // Handle completing questions
-  const handleQuestionsComplete = () => {
+  const handleQuestionsComplete = (finalScore: number) => {
+    console.log("Questions completed with score:", finalScore)
     setShowComparison(true)
     setCurrentSubStage("comparison")
   }
@@ -115,7 +123,7 @@ export function BarzaqGame() {
   const renderSplashScreen = () => {
     switch (currentStage.id) {
       case "death":
-        return <SakaratulMawtSplashScreen onComplete={handleSplashComplete} />
+        return <SakaratulMawtSplashScreen onComplete={handleSplashComplete} isFirstScreen={currentStageIndex === 0} />
       case "soul_journey":
         return <SoulJourneySplashScreen onComplete={handleSplashComplete} />
       default:
@@ -168,7 +176,7 @@ export function BarzaqGame() {
           onClick={handleExplorationComplete}
           className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
         >
-          Continue to Knowledge Check
+          Continue to Iman Check
         </button>
       </div>
     )
@@ -177,7 +185,7 @@ export function BarzaqGame() {
   // Render the game content based on the current state
   const renderGameContent = () => {
     if (isLoading) {
-      return <TransitionLoader />
+      return <TransitionLoader className="min-h-[500px] bg-slate-800 rounded-lg" />
     }
 
     switch (gameState) {
@@ -195,6 +203,7 @@ export function BarzaqGame() {
           )
         }
 
+        console.log("Current sub-stage:", currentSubStage)
         switch (currentSubStage) {
           case "splash":
             return renderSplashScreen()
@@ -204,11 +213,13 @@ export function BarzaqGame() {
             return renderExploration()
           case "questions":
             return (
-              <KnowledgeCheck
+              <ImanCheck
                 questions={stageQuestions}
                 onAnswer={handleAnswerQuestion}
                 onComplete={handleQuestionsComplete}
                 imanPercentage={imanPercentage}
+                stage={currentStage.title}
+                soundEnabled={true}
               />
             )
           default:
@@ -263,6 +274,12 @@ export function BarzaqGame() {
           </div>
         )}
       </div>
+      <DebugPanel
+        gameState={gameState}
+        currentStageIndex={currentStageIndex}
+        currentSubStage={currentSubStage}
+        imanPercentage={imanPercentage}
+      />
     </div>
   )
 }

@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ChevronRight, Info } from "lucide-react"
 import { ProgressStepper } from "./progress-stepper"
 import { InfoTooltip } from "./info-tooltip"
-import { useSound } from "./use-sound"
+// import { useSound } from "./use-sound" // Removed
 
 // Define the substages for better organization
 type SubStage = "introduction" | "believer-experience" | "disbeliever-experience" | "exploration" | "complete"
@@ -19,7 +19,7 @@ interface SoulJourneySplashScreenProps {
 export function SoulJourneySplashScreen({ onComplete }: SoulJourneySplashScreenProps) {
   const [subStage, setSubStage] = useState<SubStage>("introduction")
   const [showTooltip, setShowTooltip] = useState(false)
-  const { play: playTransition } = useSound("/sounds/transition.mp3")
+  // const { play: playTransition } = useSound("/sounds/transition.mp3") // Removed
 
   // Define steps for the progress stepper
   const steps = [
@@ -34,7 +34,7 @@ export function SoulJourneySplashScreen({ onComplete }: SoulJourneySplashScreenP
 
   // Handle advancing to the next substage
   const handleNext = () => {
-    playTransition()
+    // playTransition() // Removed
 
     if (subStage === "introduction") {
       setSubStage("believer-experience")

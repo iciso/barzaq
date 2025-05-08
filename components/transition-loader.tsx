@@ -4,10 +4,12 @@ import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 
 interface TransitionLoaderProps {
+  onComplete?: () => void
+  className?: string
   text?: string
 }
 
-export function TransitionLoader({ text = "Loading..." }: TransitionLoaderProps) {
+export function TransitionLoader({ onComplete, className = "", text = "Loading..." }: TransitionLoaderProps) {
   const [showFallbackButton, setShowFallbackButton] = useState(false)
 
   // Safety timeout - if loader is shown for too long, display a continue button
@@ -20,7 +22,7 @@ export function TransitionLoader({ text = "Loading..." }: TransitionLoaderProps)
   }, [])
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[400px] p-8">
+    <div className={`flex flex-col items-center justify-center min-h-[400px] p-8 bg-slate-800 rounded-lg ${className}`}>
       <div className="text-center mb-8">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -70,7 +72,14 @@ export function TransitionLoader({ text = "Loading..." }: TransitionLoaderProps)
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="mt-6 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-md"
-          onClick={() => window.location.reload()}
+          onClick={() => {
+            console.log("Fallback button clicked")
+            if (onComplete) {
+              onComplete()
+            } else {
+              window.location.reload()
+            }
+          }}
         >
           Continue Journey
         </motion.button>

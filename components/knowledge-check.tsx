@@ -9,43 +9,39 @@ import { CheckCircle, XCircle, ArrowRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useSound } from "./use-sound"
 import { ImanOMeter } from "./iman-o-meter"
+import type { Question } from "@/lib/types"
 
-interface KnowledgeCheckQuestion {
-  question: string
-  options: string[]
-  correctAnswer: number
-  explanation: string
-}
-
-interface KnowledgeCheckProps {
-  questions: KnowledgeCheckQuestion[]
+interface ImanCheckProps {
+  questions: Question[]
+  onAnswer: (questionId: number, answer: string, isCorrect: boolean) => void
   onComplete: (score: number) => void
-  stage: string
+  imanPercentage?: number
+  stage?: string
   soundEnabled?: boolean
-  initialImanPercentage?: number
 }
 
 export function KnowledgeCheck({
   questions,
+  onAnswer,
   onComplete,
-  stage,
+  imanPercentage = 50,
+  stage = "Current Stage",
   soundEnabled = false,
-  initialImanPercentage = 50,
-}: KnowledgeCheckProps) {
+}: ImanCheckProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
-  const [selectedOption, setSelectedOption] = useState<number | null>(null)
+  const [selectedOption, setSelectedOption] = useState<string | null>(null)
   const [isAnswered, setIsAnswered] = useState(false)
   const [score, setScore] = useState(0)
   const [showExplanation, setShowExplanation] = useState(false)
 
   const currentQuestion = questions[currentQuestionIndex]
 
-  const playCorrect = useSound("/sounds/correct.mp3")
-  const playIncorrect = useSound("/sounds/incorrect.mp3")
+  const playCorrect = useSound("/sounds/correct.mp3", { enabled: soundEnabled })
+  const playIncorrect = useSound("/sounds/incorrect.mp3", { enabled: soundEnabled })
 
-  const handleOptionSelect = (index: number) => {
+  const handleOptionSelect = (value: string) => {
     if (!isAnswered) {
-      setSelectedOption(index)
+      setSelectedOption(value)
     }
   }
 
@@ -60,6 +56,9 @@ export function KnowledgeCheck({
     } else {
       if (soundEnabled) playIncorrect()
     }
+
+    // Call the parent component's onAnswer function
+    onAnswer(currentQuestion.id, selectedOption, isCorrect)
 
     setIsAnswered(true)
     setShowExplanation(true)
@@ -78,48 +77,59 @@ export function KnowledgeCheck({
     }
   }
 
+  // If there are no questions, show a message
+  if (!questions || questions.length === 0) {
+    return (
+      <Card className="w-full bg-slate-800 text-white border-slate-700">
+        <CardContent className="p-8 text-center">
+          <p>No questions available for this stage.</p>
+        </CardContent>
+      </Card>
+    )
+  }
+
   return (
     <Card className="w-full bg-slate-800 text-white border-slate-700">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-amber-500">Knowledge Check: {stage}</CardTitle>
+        <CardTitle className="text-xl font-bold text-amber-500">Iman Check: {stage}</CardTitle>
         <div className="text-sm text-slate-300">
           Question {currentQuestionIndex + 1} of {questions.length}
         </div>
         <div className="flex justify-center mt-4">
-          <ImanOMeter percentage={initialImanPercentage} showLabel={true} size="small" />
+          <ImanOMeter percentage={imanPercentage} showLabel={true} size="small" />
         </div>
       </CardHeader>
 
       <CardContent className="space-y-6">
-        <div className="text-lg font-medium mb-4">{currentQuestion.question}</div>
+        <div className="text-lg font-medium mb-4">{currentQuestion.text}</div>
 
-        <RadioGroup value={selectedOption?.toString()} className="space-y-3">
-          {currentQuestion.options.map((option, index) => (
+        <RadioGroup value={selectedOption || ""} className="space-y-3">
+          {currentQuestion.options.map((option) => (
             <div
-              key={index}
+              key={option.value}
               className={`flex items-center space-x-2 p-3 rounded-md cursor-pointer
-                ${isAnswered && index === currentQuestion.correctAnswer ? "bg-green-900/30 border border-green-500/50" : ""}
-                ${isAnswered && selectedOption === index && index !== currentQuestion.correctAnswer ? "bg-red-900/30 border border-red-500/50" : ""}
+                ${isAnswered && option.value === currentQuestion.correctAnswer ? "bg-green-900/30 border border-green-500/50" : ""}
+                ${isAnswered && selectedOption === option.value && option.value !== currentQuestion.correctAnswer ? "bg-red-900/30 border border-red-500/50" : ""}
                 ${!isAnswered ? "hover:bg-slate-700" : ""}
-                ${selectedOption === index && !isAnswered ? "bg-slate-700" : ""}
+                ${selectedOption === option.value && !isAnswered ? "bg-slate-700" : ""}
               `}
-              onClick={() => handleOptionSelect(index)}
+              onClick={() => handleOptionSelect(option.value)}
             >
               <RadioGroupItem
-                value={index.toString()}
-                id={`option-${index}`}
+                value={option.value}
+                id={`option-${option.value}`}
                 disabled={isAnswered}
                 className="text-amber-500"
               />
-              <Label htmlFor={`option-${index}`} className="flex-1 cursor-pointer">
-                {option}
+              <Label htmlFor={`option-${option.value}`} className="flex-1 cursor-pointer">
+                {option.label}
               </Label>
 
-              {isAnswered && index === currentQuestion.correctAnswer && (
+              {isAnswered && option.value === currentQuestion.correctAnswer && (
                 <CheckCircle className="h-5 w-5 text-green-500" />
               )}
 
-              {isAnswered && selectedOption === index && index !== currentQuestion.correctAnswer && (
+              {isAnswered && selectedOption === option.value && option.value !== currentQuestion.correctAnswer && (
                 <XCircle className="h-5 w-5 text-red-500" />
               )}
             </div>

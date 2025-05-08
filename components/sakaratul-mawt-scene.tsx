@@ -45,18 +45,16 @@ export function SakaratulMawtScene({
   const speed = speeds[intensity]
 
   return (
-    <div
-      className={`relative w-full h-64 rounded-lg overflow-hidden bg-gradient-to-b ${colors[state].bg} border border-slate-700`}
-    >
+    <div className={`relative w-full min-h-[500px] rounded-lg bg-slate-800 overflow-hidden flex flex-col`}>
       {/* Background elements */}
-      <div className="absolute inset-0 bg-slate-900/70"></div>
+      <div className="absolute inset-0 bg-slate-900/70 z-10"></div>
 
       {/* Body on deathbed */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-32 h-16 bg-slate-800 rounded-lg border border-slate-700"></div>
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-32 h-16 bg-slate-800 rounded-lg border border-slate-700 z-20"></div>
 
       {/* Person */}
       <div
-        className={`absolute bottom-12 left-1/2 transform -translate-x-1/2 ${colors[state].primary}`}
+        className={`absolute bottom-12 left-1/2 transform -translate-x-1/2 ${colors[state].primary} z-20`}
         onMouseEnter={() => interactive && setHoverElement("person")}
         onMouseLeave={() => interactive && setHoverElement(null)}
       >
@@ -65,7 +63,7 @@ export function SakaratulMawtScene({
 
       {/* Soul leaving body */}
       <motion.div
-        className={`absolute w-6 h-6 rounded-full ${colors[state].soul} blur-sm opacity-70`}
+        className={`absolute w-6 h-6 rounded-full ${colors[state].soul} blur-sm opacity-70 z-20`}
         initial={{ y: 0, x: 0, opacity: 0 }}
         animate={{
           y: state === "believer" ? [-30, -60, -90] : [-20, -40, -30, -50],
@@ -86,7 +84,7 @@ export function SakaratulMawtScene({
 
       {/* Angels */}
       <motion.div
-        className={`absolute ${colors[state].primary}`}
+        className={`absolute ${colors[state].primary} z-20`}
         initial={{ y: 0, x: -50, opacity: 0 }}
         animate={{
           y: state === "believer" ? [-10, -30, -20] : [-5, -15, -10],
@@ -109,7 +107,7 @@ export function SakaratulMawtScene({
       </motion.div>
 
       <motion.div
-        className={`absolute ${colors[state].primary}`}
+        className={`absolute ${colors[state].primary} z-20`}
         initial={{ y: 0, x: 50, opacity: 0 }}
         animate={{
           y: state === "believer" ? [-10, -30, -20] : [-5, -15, -10],
@@ -135,7 +133,7 @@ export function SakaratulMawtScene({
       {/* Heartbeat for believer or skull for disbeliever */}
       {state === "believer" ? (
         <motion.div
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-pink-500"
+          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-pink-500 z-20"
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.7, 1, 0.7],
@@ -152,7 +150,7 @@ export function SakaratulMawtScene({
         </motion.div>
       ) : (
         <motion.div
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-gray-500"
+          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-gray-500 z-20"
           animate={{
             rotate: [-5, 5, -5],
             opacity: [0.7, 0.5, 0.7],
@@ -171,7 +169,7 @@ export function SakaratulMawtScene({
 
       {/* Wind/breath effect */}
       <motion.div
-        className={`absolute bottom-14 left-1/2 transform -translate-x-1/2 ${colors[state].secondary}`}
+        className={`absolute bottom-14 left-1/2 transform -translate-x-1/2 ${colors[state].secondary} z-20`}
         animate={{
           opacity: [0, 0.5, 0],
           y: [-5, -15, -25],
@@ -192,7 +190,7 @@ export function SakaratulMawtScene({
       {Array.from({ length: state === "believer" ? 5 : 2 }).map((_, i) => (
         <motion.div
           key={i}
-          className={`absolute ${colors[state].secondary}`}
+          className={`absolute ${colors[state].secondary} z-20`}
           style={{
             top: `${20 + Math.random() * 40}%`,
             left: `${20 + Math.random() * 60}%`,
@@ -219,7 +217,7 @@ export function SakaratulMawtScene({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center"
+            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center z-30"
           >
             {state === "believer"
               ? "The believer experiences a gentle departure of the soul, like a hair being pulled from dough"
@@ -232,7 +230,7 @@ export function SakaratulMawtScene({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute top-10 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center"
+            className="absolute top-10 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center z-30"
           >
             {state === "believer"
               ? "Angels of mercy come with white shrouds and good news for the believer"
@@ -245,7 +243,7 @@ export function SakaratulMawtScene({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center"
+            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center z-30"
           >
             The believer's heart finds peace in the remembrance of Allah during the final moments
           </motion.div>
@@ -256,7 +254,7 @@ export function SakaratulMawtScene({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center"
+            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center z-30"
           >
             The disbeliever faces the reality of death with fear and regret
           </motion.div>
@@ -267,7 +265,7 @@ export function SakaratulMawtScene({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center"
+            className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white p-2 rounded text-xs max-w-xs text-center z-30"
           >
             {state === "believer"
               ? "The final breaths of the believer are accompanied by the testimony of faith"
@@ -275,6 +273,14 @@ export function SakaratulMawtScene({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Fallback content */}
+      <div className="absolute inset-0 flex items-center justify-center bg-slate-800 text-white z-0">
+        <div className="text-center p-6">
+          <h3 className="text-xl font-semibold mb-4">Moment of Death Visualization</h3>
+          <p>Exploring the transition of the soul from this world to the next...</p>
+        </div>
+      </div>
     </div>
   )
 }
