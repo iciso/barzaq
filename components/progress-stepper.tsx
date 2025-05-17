@@ -6,29 +6,42 @@ interface Step {
 }
 
 interface ProgressStepperProps {
-  steps: Step[]
+  steps?: Step[]
   currentStep: number
+  totalSteps?: number
   className?: string
 }
 
-export function ProgressStepper({ steps, currentStep, className }: ProgressStepperProps) {
+export function ProgressStepper({ steps, currentStep, totalSteps, className }: ProgressStepperProps) {
+  // If steps array is provided, use it
+  // Otherwise, generate steps array from totalSteps
+  const stepsArray =
+    steps ||
+    (totalSteps
+      ? Array.from({ length: totalSteps }, (_, i) => ({
+          id: `step-${i + 1}`,
+          label: `Step ${i + 1}`,
+        }))
+      : [])
+
   return (
     <div className={cn("w-full", className)}>
       <div className="flex items-center justify-between">
-        {steps.map((step, index) => {
+        {stepsArray.map((step, index) => {
           const isActive = index <= currentStep
           const isCompleted = index < currentStep
 
           return (
-            <div key={step.id} className="flex flex-col items-center">
+            <div key={step.id} className="flex flex-col items-center relative">
               {/* Connector line before the step (except for the first step) */}
               {index > 0 && (
                 <div
-                  className={cn(
-                    "h-1 w-full absolute -translate-y-1/2 -translate-x-1/2",
-                    isActive ? "bg-indigo-600" : "bg-gray-300",
-                  )}
-                  style={{ width: `calc(100% / ${steps.length - 1})` }}
+                  className={cn("h-1 absolute -translate-y-1/2", isActive ? "bg-indigo-600" : "bg-gray-300")}
+                  style={{
+                    width: `${100 / (stepsArray.length - 1)}%`,
+                    left: `-${50 / (stepsArray.length - 1)}%`,
+                    top: "9px", // Adjust to align with the center of the circle
+                  }}
                 />
               )}
 

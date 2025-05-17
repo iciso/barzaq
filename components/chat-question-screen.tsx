@@ -10,6 +10,7 @@ import { ImanOMeter } from "@/components/iman-o-meter"
 import { cn } from "@/lib/utils"
 import { MessageBubble } from "./message-bubble"
 import { useSound } from "./use-sound"
+import { AnimatePresence, motion } from "framer-motion"
 
 interface ChatQuestionScreenProps {
   question: Question
@@ -154,62 +155,109 @@ export function ChatQuestionScreen({
 
       {/* Chat area with Islamic-inspired background pattern */}
       <div
-        className="flex-1 overflow-y-auto p-4 space-y-4"
+        className="flex-1 overflow-y-auto p-4"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23232f3e' fillOpacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           backgroundColor: "#0f172a",
+          height: "400px", // Fixed height
         }}
       >
-        {messages.map((message) => (
-          <MessageBubble
-            key={message.id}
-            type={message.type}
-            content={message.content}
-            isTyping={message.isTyping}
-            onTypingComplete={message.type === "angel" ? handleAngelTypingComplete : undefined}
-            typingSpeed={40}
-            showAvatar={true}
-          />
-        ))}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={question.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+            className="space-y-4 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-600 scrollbar-track-slate-800"
+          >
+            {messages.map((message, index) => (
+              <motion.div
+                key={message.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.1 }}
+              >
+                <MessageBubble
+                  key={message.id}
+                  type={message.type}
+                  content={message.content}
+                  isTyping={message.isTyping}
+                  onTypingComplete={message.type === "angel" ? handleAngelTypingComplete : undefined}
+                  typingSpeed={40}
+                  showAvatar={true}
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
         <div ref={chatEndRef} />
       </div>
 
       {/* Answer options or continue button */}
       <div className="p-4 border-t border-slate-700 bg-slate-800">
-        {!showExplanation ? (
-          <div className="space-y-2">
-            {question.options.map((option) => (
-              <button
-                key={option.value}
-                onClick={() => setSelectedAnswer(option.value)}
-                disabled={isProcessing}
-                className={cn(
-                  "w-full text-left p-3 rounded-md transition-colors flex items-center",
-                  selectedAnswer === option.value
-                    ? "bg-amber-600 text-white"
-                    : "bg-slate-700 hover:bg-slate-600 text-white",
-                  isProcessing && "opacity-50 cursor-not-allowed",
-                )}
-              >
-                <div className="w-6 h-6 mr-3 rounded-full border border-current flex items-center justify-center flex-shrink-0">
-                  {selectedAnswer === option.value && <div className="w-3 h-3 rounded-full bg-white" />}
-                </div>
-                <span>{option.label}</span>
-              </button>
-            ))}
-            <Button
-              onClick={handleSubmit}
-              disabled={!selectedAnswer || isProcessing}
-              className="w-full mt-4 bg-amber-600 hover:bg-amber-700 text-white disabled:bg-slate-700"
+        <AnimatePresence mode="wait">
+          {!showExplanation ? (
+            <motion.div
+              key="options"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4 }}
+              className="space-y-2"
             >
-              {isProcessing ? "Processing..." : "Submit Answer"}
-            </Button>
-          </div>
-        ) : (
-          <Button onClick={handleContinue} className="w-full bg-slate-600 hover:bg-slate-700 text-white">
-            Continue to Next Question
-          </Button>
-        )}
+              {question.options.map((option) => (
+                <motion.button
+                  key={option.value}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: 0.1 * question.options.findIndex((o) => o.value === option.value),
+                  }}
+                  onClick={() => setSelectedAnswer(option.value)}
+                  disabled={isProcessing}
+                  className={cn(
+                    "w-full text-left p-3 rounded-md transition-all duration-200 flex items-center",
+                    selectedAnswer === option.value
+                      ? "bg-amber-600 text-white"
+                      : "bg-slate-700 hover:bg-slate-600 text-white",
+                    isProcessing && "opacity-50 cursor-not-allowed",
+                  )}
+                >
+                  <div className="w-6 h-6 mr-3 rounded-full border border-current flex items-center justify-center flex-shrink-0">
+                    {selectedAnswer === option.value && <div className="w-3 h-3 rounded-full bg-white" />}
+                  </div>
+                  <span>{option.label}</span>
+                </motion.button>
+              ))}
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.3 }}>
+                <Button
+                  onClick={handleSubmit}
+                  disabled={!selectedAnswer || isProcessing}
+                  className="w-full mt-4 bg-amber-600 hover:bg-amber-700 text-white disabled:bg-slate-700 transition-all duration-200"
+                >
+                  {isProcessing ? "Processing..." : "Submit Answer"}
+                </Button>
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="continue"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4 }}
+            >
+              <Button
+                onClick={handleContinue}
+                className="w-full bg-slate-600 hover:bg-slate-700 text-white transition-all duration-200"
+              >
+                Continue to Next Question
+              </Button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   )

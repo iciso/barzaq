@@ -100,54 +100,72 @@ export function KnowledgeCheck({
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-6">
-        <div className="text-lg font-medium mb-4">{currentQuestion.text}</div>
+      <CardContent
+        className="space-y-6 overflow-y-auto transition-all duration-500 ease-in-out"
+        style={{ height: "400px" }}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentQuestionIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="pt-6"
+          >
+            <div className="text-lg font-medium mb-4">{currentQuestion.text}</div>
 
-        <RadioGroup value={selectedOption || ""} className="space-y-3">
-          {currentQuestion.options.map((option) => (
-            <div
-              key={option.value}
-              className={`flex items-center space-x-2 p-3 rounded-md cursor-pointer
-                ${isAnswered && option.value === currentQuestion.correctAnswer ? "bg-green-900/30 border border-green-500/50" : ""}
-                ${isAnswered && selectedOption === option.value && option.value !== currentQuestion.correctAnswer ? "bg-red-900/30 border border-red-500/50" : ""}
-                ${!isAnswered ? "hover:bg-slate-700" : ""}
-                ${selectedOption === option.value && !isAnswered ? "bg-slate-700" : ""}
-              `}
-              onClick={() => handleOptionSelect(option.value)}
-            >
-              <RadioGroupItem
-                value={option.value}
-                id={`option-${option.value}`}
-                disabled={isAnswered}
-                className="text-amber-500"
-              />
-              <Label htmlFor={`option-${option.value}`} className="flex-1 cursor-pointer">
-                {option.label}
-              </Label>
+            <RadioGroup value={selectedOption || ""} className="space-y-3">
+              {currentQuestion.options.map((option) => (
+                <div
+                  key={option.value}
+                  className={`flex items-center space-x-2 p-3 rounded-md cursor-pointer transition-colors duration-200
+                    ${isAnswered && option.value === currentQuestion.correctAnswer ? "bg-green-900/30 border border-green-500/50" : ""}
+                    ${isAnswered && selectedOption === option.value && option.value !== currentQuestion.correctAnswer ? "bg-red-900/30 border border-red-500/50" : ""}
+                    ${!isAnswered ? "hover:bg-slate-700" : ""}
+                    ${selectedOption === option.value && !isAnswered ? "bg-slate-700" : ""}
+                  `}
+                  onClick={() => handleOptionSelect(option.value)}
+                >
+                  <RadioGroupItem
+                    value={option.value}
+                    id={`option-${currentQuestionIndex}-${option.value}`}
+                    disabled={isAnswered}
+                    className="text-amber-500"
+                  />
+                  <Label htmlFor={`option-${currentQuestionIndex}-${option.value}`} className="flex-1 cursor-pointer">
+                    {/* Ensure option.label is a string, not a React element that might contain buttons */}
+                    {typeof option.label === "string" ? option.label : "Option"}
+                  </Label>
 
-              {isAnswered && option.value === currentQuestion.correctAnswer && (
-                <CheckCircle className="h-5 w-5 text-green-500" />
-              )}
+                  {isAnswered && option.value === currentQuestion.correctAnswer && (
+                    <CheckCircle className="h-5 w-5 text-green-500" />
+                  )}
 
-              {isAnswered && selectedOption === option.value && option.value !== currentQuestion.correctAnswer && (
-                <XCircle className="h-5 w-5 text-red-500" />
-              )}
-            </div>
-          ))}
-        </RadioGroup>
+                  {isAnswered && selectedOption === option.value && option.value !== currentQuestion.correctAnswer && (
+                    <XCircle className="h-5 w-5 text-red-500" />
+                  )}
+                </div>
+              ))}
+            </RadioGroup>
 
-        <AnimatePresence>
-          {showExplanation && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="bg-slate-700 p-4 rounded-md mt-4"
-            >
-              <h3 className="font-semibold text-amber-400 mb-2">Explanation</h3>
-              <p className="text-sm text-slate-300">{currentQuestion.explanation}</p>
-            </motion.div>
-          )}
+            {showExplanation && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="bg-slate-700 p-4 rounded-md mt-4"
+              >
+                <h3 className="font-semibold text-amber-400 mb-2">Explanation</h3>
+                <p className="text-sm text-slate-300">
+                  {/* Ensure explanation is a string, not a React element that might contain buttons */}
+                  {typeof currentQuestion.explanation === "string"
+                    ? currentQuestion.explanation
+                    : "Explanation not available"}
+                </p>
+              </motion.div>
+            )}
+          </motion.div>
         </AnimatePresence>
       </CardContent>
 

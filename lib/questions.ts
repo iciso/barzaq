@@ -1,46 +1,72 @@
 import type { Question } from "./types"
 
 export const questions: Question[] = [
-  // Death (Sakaratul Mawt) Questions
+  // Death Stage Questions
   {
     id: 1,
-    text: "What happens to the soul of a believer at the time of death according to Islamic tradition?",
+    text: "What is Sakaratul Mawt?",
     options: [
-      { value: "gentle", label: "Angels come with gentle faces and sweet fragrances" },
-      { value: "painful", label: "The soul experiences severe pain regardless of faith" },
-      { value: "sleep", label: "The soul simply falls asleep" },
-      { value: "nothing", label: "Nothing happens as the soul ceases to exist" },
+      { value: "a", label: "The moment when the soul enters the body" },
+      { value: "b", label: "The agony or pangs of death when the soul leaves the body" },
+      { value: "c", label: "The questioning in the grave" },
+      { value: "d", label: "The Day of Judgment" },
     ],
-    correctAnswer: "gentle",
-    explanation:
-      "For the believer, death is described as a gentle experience where angels come with kind faces and sweet fragrances to take the soul.",
-    reference:
-      "The Prophet (PBUH) said: 'When the believer is about to depart from this world, angels with faces as bright as the sun descend...'",
-    source: "Narrated in Musnad Ahmad and Abu Dawud",
-    points: 5,
-    category: "knowledge",
+    correctAnswer: "b",
+    explanation: "Sakaratul Mawt refers to the agony or pangs of death - the moments when the soul leaves the body.",
     stage: "death",
+    category: "knowledge",
+    points: 5,
   },
   {
     id: 2,
-    text: "What is the Islamic view on excessive mourning and wailing over the dead?",
+    text: "How do angels appear to a believer at the time of death?",
     options: [
-      { value: "discouraged", label: "It is discouraged as it causes pain to the deceased" },
-      { value: "encouraged", label: "It is encouraged to show love for the deceased" },
-      { value: "neutral", label: "Islam has no specific position on mourning" },
-      { value: "required", label: "It is required to mourn loudly for at least three days" },
+      { value: "a", label: "With severe faces and dark forms" },
+      { value: "b", label: "They don't appear at all" },
+      { value: "c", label: "With bright faces and white shrouds" },
+      { value: "d", label: "In human form only" },
     ],
-    correctAnswer: "discouraged",
+    correctAnswer: "c",
     explanation:
-      "Excessive wailing, beating the cheeks, tearing clothes, and similar expressions of grief are discouraged in Islam as they reflect a lack of acceptance of Allah's decree.",
-    reference: "The Prophet (PBUH) said: 'The deceased is punished in his grave because of the wailing over him.'",
-    source: "Sahih al-Bukhari 1292",
-    points: 5,
-    category: "knowledge",
+      "For the believer, angels of mercy come with white shrouds and good news. Their faces are bright and they bring tidings of Allah's pleasure and Paradise.",
     stage: "death",
+    category: "knowledge",
+    points: 5,
   },
   {
-    id: 101,
+    id: 3,
+    text: "What is the significance of the last words in Islam?",
+    options: [
+      { value: "a", label: "They have no special significance" },
+      { value: "b", label: "They determine how long one stays in the grave" },
+      { value: "c", label: "They should be the testimony of faith (Shahada)" },
+      { value: "d", label: "They must be in Arabic to be valid" },
+    ],
+    correctAnswer: "c",
+    explanation:
+      "The Prophet Muhammad (PBUH) taught that whoever's last words are the testimony of faith (La ilaha illa Allah) will enter Paradise.",
+    stage: "death",
+    category: "worship",
+    points: 5,
+  },
+  {
+    id: 4,
+    text: "What does the Quran say happens to souls at the time of death?",
+    options: [
+      { value: "a", label: "They immediately enter Paradise or Hellfire" },
+      { value: "b", label: "Allah takes the souls at the time of death and during sleep" },
+      { value: "c", label: "They remain in the body until burial" },
+      { value: "d", label: "They are immediately judged" },
+    ],
+    correctAnswer: "b",
+    explanation:
+      "The Quran states in Surah Az-Zumar (39:42): 'Allah takes the souls at the time of their death, and those that do not die [He takes] during their sleep.'",
+    stage: "death",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 21,
     text: "What should a Muslim say when they are at the moment of death?",
     options: [
       { value: "shahada", label: "The testimony of faith (Shahada)" },
@@ -58,7 +84,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 102,
+    id: 22,
     text: "What is the role of the Angel of Death (Malak al-Mawt) according to Islamic belief?",
     options: [
       { value: "take_soul", label: "To take the soul from the body at the appointed time" },
@@ -77,7 +103,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 103,
+    id: 23,
     text: "What is recommended for Muslims to do when in the presence of someone who is dying?",
     options: [
       { value: "shahada", label: "Encourage them to say the Shahada" },
@@ -96,7 +122,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 104,
+    id: 24,
     text: "What are the signs that death is approaching according to Islamic tradition?",
     options: [
       { value: "physical", label: "Physical signs like the sinking of temples and nose becoming pointy" },
@@ -115,7 +141,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 105,
+    id: 25,
     text: "What is the concept of 'Sakarat al-Mawt' in Islam?",
     options: [
       { value: "agony", label: "The agony or pangs of death" },
@@ -134,7 +160,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 106,
+    id: 26,
     text: "How does the experience of death differ for believers and non-believers according to Islamic teachings?",
     options: [
       {
@@ -156,7 +182,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 107,
+    id: 27,
     text: "What happens to a person's ability to repent at the moment of death?",
     options: [
       { value: "closed", label: "The door of repentance closes when one sees the signs of death" },
@@ -175,7 +201,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 108,
+    id: 28,
     text: "What is the significance of having 'Husn al-Khatimah' (a good ending) in Islam?",
     options: [
       { value: "paradise", label: "It indicates one will enter Paradise" },
@@ -194,7 +220,7 @@ export const questions: Question[] = [
     stage: "death",
   },
   {
-    id: 109,
+    id: 29,
     text: "What should Muslims do immediately after someone has passed away?",
     options: [
       { value: "eyes", label: "Gently close the eyes of the deceased" },
@@ -213,9 +239,89 @@ export const questions: Question[] = [
     stage: "death",
   },
 
-  // Soul's Journey Questions
+  // Soul Journey Stage Questions
   {
-    id: 3,
+    id: 5,
+    text: "What happens to the soul of a believer immediately after it leaves the body?",
+    options: [
+      { value: "a", label: "It is taken directly to Paradise" },
+      { value: "b", label: "It is wrapped in shrouds from Paradise and carried upward through the heavens" },
+      { value: "c", label: "It remains near the body until burial" },
+      { value: "d", label: "It immediately faces judgment" },
+    ],
+    correctAnswer: "b",
+    explanation:
+      "According to hadith, the soul of a believer is wrapped in shrouds from Paradise and carried upward through the heavens, where it is welcomed by other souls and angels.",
+    stage: "soul_journey",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 6,
+    text: "What happens to the soul of a disbeliever after death according to Islamic tradition?",
+    options: [
+      { value: "a", label: "It is wrapped in coarse cloths from Hell and the gates of heaven are not opened for it" },
+      { value: "b", label: "It immediately enters Hellfire" },
+      { value: "c", label: "It ceases to exist" },
+      { value: "d", label: "It is given another chance to believe" },
+    ],
+    correctAnswer: "a",
+    explanation:
+      "According to hadith, the soul of a disbeliever is wrapped in coarse cloths from Hell and carried upward, but the gates of heaven are not opened for it, and it is cast down to earth.",
+    stage: "soul_journey",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 7,
+    text: "Does the soul witness its own funeral proceedings?",
+    options: [
+      { value: "a", label: "No, the soul immediately departs to the afterlife" },
+      { value: "b", label: "Yes, the soul witnesses its funeral and hears what people say" },
+      { value: "c", label: "Only the souls of righteous people witness their funerals" },
+      { value: "d", label: "The soul is unconscious until the Day of Judgment" },
+    ],
+    correctAnswer: "b",
+    explanation:
+      "According to hadith, the soul returns to witness its funeral and burial, and it can hear what people say about it.",
+    stage: "soul_journey",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 8,
+    text: "What is the 'silver cord' mentioned in some Islamic traditions?",
+    options: [
+      { value: "a", label: "The connection between the soul and body that is severed at death" },
+      { value: "b", label: "The path that leads to Paradise" },
+      { value: "c", label: "The rope used to lower the body into the grave" },
+      { value: "d", label: "The barrier between this world and the next" },
+    ],
+    correctAnswer: "a",
+    explanation:
+      "Some Islamic scholars describe a 'silver cord' as the connection between the soul and body that is severed at death, similar to concepts found in other traditions.",
+    stage: "soul_journey",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 9,
+    text: "What does the Quran say about where the souls go after death?",
+    options: [
+      { value: "a", label: "They go directly to Paradise or Hellfire" },
+      { value: "b", label: "They enter a state of sleep until resurrection" },
+      { value: "c", label: "They enter Barzakh, an intermediate state until the Day of Resurrection" },
+      { value: "d", label: "They are reincarnated into new bodies" },
+    ],
+    correctAnswer: "c",
+    explanation:
+      "The Quran mentions in Surah Al-Mu'minun (23:100): 'And behind them is a barrier (barzakh) until the Day they are resurrected.' This refers to the intermediate state souls enter after death.",
+    stage: "soul_journey",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 30,
     text: "According to Islamic tradition, what happens to the soul immediately after it leaves the body?",
     options: [
       { value: "journey", label: "It begins a journey through the heavens" },
@@ -234,7 +340,7 @@ export const questions: Question[] = [
     stage: "soul_journey",
   },
   {
-    id: 4,
+    id: 31,
     text: "Does the soul of the deceased witness its own funeral?",
     options: [
       { value: "yes", label: "Yes, the soul witnesses the funeral and burial" },
@@ -444,6 +550,86 @@ export const questions: Question[] = [
   },
 
   // Questioning in the Grave Questions
+  {
+    id: 10,
+    text: "According to hadith, what do the angels Munkar and Nakir do?",
+    options: [
+      { value: "a", label: "They record good and bad deeds during life" },
+      { value: "b", label: "They question the deceased in the grave about their faith" },
+      { value: "c", label: "They guard the gates of Paradise" },
+      { value: "d", label: "They blow the trumpet on the Day of Resurrection" },
+    ],
+    correctAnswer: "b",
+    explanation:
+      "According to hadith, Munkar and Nakir are two angels who visit the deceased in their grave to question them about their faith, asking about their Lord, religion, and the Prophet Muhammad (PBUH).",
+    stage: "questioning",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 11,
+    text: "What are the main questions asked by Munkar and Nakir?",
+    options: [
+      { value: "a", label: "About one's wealth and how it was spent" },
+      { value: "b", label: "About one's good and bad deeds" },
+      { value: "c", label: "About one's Lord, religion, and the Prophet" },
+      { value: "d", label: "About one's family and relationships" },
+    ],
+    correctAnswer: "c",
+    explanation:
+      "According to hadith, the main questions asked by Munkar and Nakir are: 'Who is your Lord? What is your religion? Who is this man (Prophet Muhammad) who was sent among you?'",
+    stage: "questioning",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 12,
+    text: "What happens to believers who answer the questions correctly?",
+    options: [
+      { value: "a", label: "They are immediately taken to Paradise" },
+      { value: "b", label: "They are granted comfort and shown their place in Paradise" },
+      { value: "c", label: "They are given special rewards on the Day of Judgment" },
+      { value: "d", label: "They are exempted from further questioning" },
+    ],
+    correctAnswer: "b",
+    explanation:
+      "According to hadith, believers who answer correctly are granted comfort in their graves, their graves are expanded, and they are shown their place in Paradise.",
+    stage: "questioning",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 13,
+    text: "What happens to those who cannot answer the questions?",
+    options: [
+      { value: "a", label: "They are given another chance later" },
+      { value: "b", label: "They face distress and punishment in the grave" },
+      { value: "c", label: "They are immediately sent to Hellfire" },
+      { value: "d", label: "Their souls are sent back to Earth" },
+    ],
+    correctAnswer: "b",
+    explanation:
+      "According to hadith, those who cannot answer the questions face distress and punishment in their graves, which is a preview of the punishment of Hellfire.",
+    stage: "questioning",
+    category: "knowledge",
+    points: 5,
+  },
+  {
+    id: 14,
+    text: "What does the Quran say about Allah keeping believers firm with 'the firm word'?",
+    options: [
+      { value: "a", label: "It refers to the Quran itself" },
+      { value: "b", label: "It refers to the testimony of faith during questioning in the grave" },
+      { value: "c", label: "It refers to promises made to Allah during life" },
+      { value: "d", label: "It refers to oaths taken by believers" },
+    ],
+    correctAnswer: "b",
+    explanation:
+      "The Quran states in Surah Ibrahim (14:27): 'Allah keeps firm those who believe, with the firm word, in worldly life and in the Hereafter.' Many scholars interpret this as referring to the ability of believers to answer correctly during questioning in the grave.",
+    stage: "questioning",
+    category: "knowledge",
+    points: 5,
+  },
   {
     id: 5,
     text: "Who is your Lord?",
@@ -1086,7 +1272,6 @@ export const questions: Question[] = [
     reference:
       "The Prophet (PBUH) said: 'The Hour will not be established until knowledge is taken away, earthquakes increase, time passes quickly, afflictions appear, and there is much al-harj (killing).' They said, 'O Messenger of Allah, what is al-harj?' He said, 'Killing, killing.'",
     source: "Sahih al-Buk  'O Messenger of Allah, what is al-harj?' He said, 'Killing, killing.'",
-    source: "Sahih al-Bukhari 7061",
     points: 5,
     category: "knowledge",
     stage: "signs",
