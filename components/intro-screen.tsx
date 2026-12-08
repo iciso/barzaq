@@ -32,8 +32,7 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
           <h3 className="font-semibold mb-2">About Barzaq (البرزخ)</h3>
           <p className="text-sm text-slate-300">
             In Islamic belief, Barzakh is the intermediate state between death and the Day of Resurrection (Yawm
-            al-Qiyamah). During this time, the soul experiences a taste of either reward or punishment based on one's
-            deeds in life.
+            al-Qiyamah). Islamic sources describe experiences in Barzakh, while many details of this unseen realm remain beyond our direct knowledge.
           </p>
           <p className="text-sm text-slate-300 mt-2">
             "And behind them is a barrier (barzakh) until the Day they are resurrected." — Quran 23:100
@@ -42,7 +41,7 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
         <div className="bg-slate-700 p-4 rounded-md">
           <h3 className="font-semibold mb-2">The Afterlife Journey</h3>
           <p className="text-sm text-slate-300 mb-3">
-            This game will take you through the stages of the Islamic afterlife, from the moment of death to the final
+            This journey will take you through the stages of the Islamic afterlife, from the moment of death to the final
             destination:
           </p>
           <ul className="text-sm text-slate-300 space-y-2 mt-2">
@@ -58,7 +57,7 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
           <h3 className="font-semibold mb-2">Game Mechanics</h3>
           <ul className="text-sm text-slate-300 list-disc pl-5 space-y-1">
             <li>Answer questions based on Islamic teachings about faith and deeds</li>
-            <li>Earn Barakah Points for correct answers</li>
+            <li>Earn learning points for correct answers</li>
             <li>Explore explanations and evidence after each answer</li>
             <li>Question sources are shown where available; material awaiting verification is identified</li>
           </ul>
