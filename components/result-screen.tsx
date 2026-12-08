@@ -59,6 +59,7 @@ export function ResultScreen({ answers, questions, onRestart }: ResultScreenProp
                     <p className="text-sm text-slate-300 mt-3">{question.explanation}</p>
                     {question.reference && <p className="text-sm text-slate-300 mt-2">{question.reference}</p>}
                     {question.source && <p className="text-xs text-slate-400 mt-1">Source: {question.source}</p>}
+                    {question.sourceUrl && <a href={question.sourceUrl} target="_blank" rel="noreferrer" className="inline-block text-sm text-sky-300 underline mt-2">Open cited source</a>}
                   </div>
                 )
               })}

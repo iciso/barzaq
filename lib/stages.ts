@@ -6,7 +6,7 @@ export const afterlifeStages: StageInfo[] = [
     title: "Sakaratul Mawt (Moment of Death)",
     description: "The moment when the soul leaves the body",
     longDescription:
-      "In Islamic belief, death occurs when the Angel of Death (Malak al-Mawt) comes to take the soul. The experience differs for the righteous and the sinful. For believers, the angels come with gentle faces and sweet fragrances, while for disbelievers, the experience is described as more severe.",
+      "The Quran describes death as a certainty and speaks of its throes (50:19), the Angel of Death entrusted with taking souls (32:11), and Allah taking souls at death and during sleep (39:42). It also gives distinct descriptions of the angels’ reception of the righteous (16:32) and those who disbelieved (8:50). These texts should be taught with their references; they do not allow us to diagnose any living person’s spiritual state or pronounce the fate of a named deceased person.",
     quoteText: "And the intoxication of death will bring the truth; that is what you were trying to avoid.",
     quoteSource: "Quran 50:19",
     icon: "Heart", // Representing life ending
