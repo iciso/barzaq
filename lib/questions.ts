@@ -4,6 +4,7 @@ export const questions: Question[] = [
   // Death Stage Questions
   {
     id: "question-001",
+    evidenceStatus: "needs-review",
     text: "What is Sakaratul Mawt?",
     options: [
       { value: "a", label: "The moment when the soul enters the body" },
@@ -19,6 +20,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-002",
+    evidenceStatus: "needs-review",
     text: "How do angels appear to a believer at the time of death?",
     options: [
       { value: "a", label: "With severe faces and dark forms" },
@@ -35,6 +37,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-003",
+    evidenceStatus: "needs-review",
     text: "What is the significance of the last words in Islam?",
     options: [
       { value: "a", label: "They have no special significance" },
@@ -51,6 +54,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-004",
+    evidenceStatus: "needs-review",
     text: "What does the Quran say happens to souls at the time of death?",
     options: [
       { value: "a", label: "They immediately enter Paradise or Hellfire" },
@@ -67,6 +71,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-005",
+    evidenceStatus: "needs-review",
     text: "What should a Muslim say when they are at the moment of death?",
     options: [
       { value: "shahada", label: "The testimony of faith (Shahada)" },
@@ -85,6 +90,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-006",
+    evidenceStatus: "needs-review",
     text: "What is the role of the Angel of Death (Malak al-Mawt) according to Islamic belief?",
     options: [
       { value: "take_soul", label: "To take the soul from the body at the appointed time" },
@@ -104,6 +110,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-007",
+    evidenceStatus: "needs-review",
     text: "What is recommended for Muslims to do when in the presence of someone who is dying?",
     options: [
       { value: "shahada", label: "Encourage them to say the Shahada" },
@@ -123,6 +130,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-008",
+    evidenceStatus: "needs-review",
     text: "What are the signs that death is approaching according to Islamic tradition?",
     options: [
       { value: "physical", label: "Physical signs like the sinking of temples and nose becoming pointy" },
@@ -142,6 +150,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-009",
+    evidenceStatus: "needs-review",
     text: "What is the concept of 'Sakarat al-Mawt' in Islam?",
     options: [
       { value: "agony", label: "The agony or pangs of death" },
@@ -161,6 +170,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-010",
+    evidenceStatus: "needs-review",
     text: "How does the experience of death differ for believers and non-believers according to Islamic teachings?",
     options: [
       {
@@ -183,6 +193,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-011",
+    evidenceStatus: "needs-review",
     text: "What happens to a person's ability to repent at the moment of death?",
     options: [
       { value: "closed", label: "The door of repentance closes when one sees the signs of death" },
@@ -202,6 +213,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-012",
+    evidenceStatus: "needs-review",
     text: "What is the significance of having 'Husn al-Khatimah' (a good ending) in Islam?",
     options: [
       { value: "paradise", label: "It indicates one will enter Paradise" },
@@ -221,6 +233,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-013",
+    evidenceStatus: "needs-review",
     text: "What should Muslims do immediately after someone has passed away?",
     options: [
       { value: "eyes", label: "Gently close the eyes of the deceased" },
@@ -242,6 +255,7 @@ export const questions: Question[] = [
   // Soul Journey Stage Questions
   {
     id: "question-014",
+    evidenceStatus: "needs-review",
     text: "What happens to the soul of a believer immediately after it leaves the body?",
     options: [
       { value: "a", label: "It is taken directly to Paradise" },
@@ -258,6 +272,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-015",
+    evidenceStatus: "needs-review",
     text: "What happens to the soul of a disbeliever after death according to Islamic tradition?",
     options: [
       { value: "a", label: "It is wrapped in coarse cloths from Hell and the gates of heaven are not opened for it" },
@@ -274,6 +289,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-016",
+    evidenceStatus: "needs-review",
     text: "Does the soul witness its own funeral proceedings?",
     options: [
       { value: "a", label: "No, the soul immediately departs to the afterlife" },
@@ -290,22 +306,26 @@ export const questions: Question[] = [
   },
   {
     id: "question-017",
-    text: "What is the 'silver cord' mentioned in some Islamic traditions?",
+    evidenceStatus: "reviewed",
+    text: "Which statement about a 'silver cord' connecting the soul and body is accurate?",
     options: [
-      { value: "a", label: "The connection between the soul and body that is severed at death" },
-      { value: "b", label: "The path that leads to Paradise" },
-      { value: "c", label: "The rope used to lower the body into the grave" },
-      { value: "d", label: "The barrier between this world and the next" },
+      { value: "a", label: "It is explicitly described in the Quran" },
+      { value: "b", label: "It is established in an authentic Prophetic hadith" },
+      { value: "c", label: "It is not established as an Islamic teaching by the Quran or authentic Sunnah" },
+      { value: "d", label: "It is the Quranic name for Barzakh" },
     ],
-    correctAnswer: "a",
+    correctAnswer: "c",
     explanation:
-      "Some Islamic scholars describe a 'silver cord' as the connection between the soul and body that is severed at death, similar to concepts found in other traditions.",
+      "The phrase 'silver cord' is not an established description in the Quran or authentic Sunnah. Barzaq must not present imagery or terminology from other spiritual traditions as Islamic doctrine. The Quran uses the term Barzakh for the barrier until resurrection (23:100).",
+    reference: "Quran 23:100",
+    source: "Quran",
     stage: "soul_journey",
     category: "knowledge",
     points: 5,
   },
   {
     id: "question-018",
+    evidenceStatus: "needs-review",
     text: "What does the Quran say about where the souls go after death?",
     options: [
       { value: "a", label: "They go directly to Paradise or Hellfire" },
@@ -322,6 +342,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-019",
+    evidenceStatus: "needs-review",
     text: "According to Islamic tradition, what happens to the soul immediately after it leaves the body?",
     options: [
       { value: "journey", label: "It begins a journey through the heavens" },
@@ -341,6 +362,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-020",
+    evidenceStatus: "needs-review",
     text: "Does the soul of the deceased witness its own funeral?",
     options: [
       { value: "yes", label: "Yes, the soul witnesses the funeral and burial" },
@@ -360,6 +382,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-021",
+    evidenceStatus: "needs-review",
     text: "How do the angels treat the soul of a believer during its journey after death?",
     options: [
       { value: "honor", label: "With honor, wrapping it in a shroud from Paradise" },
@@ -379,6 +402,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-022",
+    evidenceStatus: "needs-review",
     text: "What happens when the soul of a believer reaches the heavens?",
     options: [
       { value: "welcomed", label: "It is welcomed by the angels and the gates are opened" },
@@ -398,6 +422,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-023",
+    evidenceStatus: "needs-review",
     text: "What happens to the soul of a disbeliever during its journey after death?",
     options: [
       { value: "harsh", label: "It is treated harshly and the gates of heaven are closed to it" },
@@ -417,6 +442,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-024",
+    evidenceStatus: "needs-review",
     text: "Can the souls of the deceased communicate with the living?",
     options: [
       { value: "limited", label: "They have limited awareness but cannot directly communicate" },
@@ -436,6 +462,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-025",
+    evidenceStatus: "needs-review",
     text: "What is 'Illiyyin' mentioned in relation to the soul's journey?",
     options: [
       { value: "register", label: "The register where the deeds of the righteous are recorded" },
@@ -455,6 +482,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-026",
+    evidenceStatus: "needs-review",
     text: "What is 'Sijjin' mentioned in relation to the soul's journey?",
     options: [
       { value: "register", label: "The register where the deeds of the wicked are recorded" },
@@ -474,6 +502,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-027",
+    evidenceStatus: "needs-review",
     text: "According to Islamic tradition, can the souls of the deceased see or hear the living?",
     options: [
       { value: "limited", label: "They have limited ability to perceive the living" },
@@ -493,6 +522,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-028",
+    evidenceStatus: "needs-review",
     text: "What happens to the soul between its journey through the heavens and its questioning in the grave?",
     options: [
       { value: "return", label: "It returns to the body for questioning" },
@@ -512,6 +542,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-029",
+    evidenceStatus: "needs-review",
     text: "Do the souls of the deceased meet or recognize each other?",
     options: [
       { value: "yes", label: "Yes, souls can meet and recognize each other" },
@@ -531,6 +562,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-030",
+    evidenceStatus: "needs-review",
     text: "What is the state of martyrs' souls after death according to Islamic belief?",
     options: [
       { value: "birds", label: "In the crops of green birds in Paradise" },
@@ -552,6 +584,7 @@ export const questions: Question[] = [
   // Questioning in the Grave Questions
   {
     id: "question-031",
+    evidenceStatus: "needs-review",
     text: "According to hadith, what do the angels Munkar and Nakir do?",
     options: [
       { value: "a", label: "They record good and bad deeds during life" },
@@ -568,6 +601,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-032",
+    evidenceStatus: "needs-review",
     text: "What are the main questions asked by Munkar and Nakir?",
     options: [
       { value: "a", label: "About one's wealth and how it was spent" },
@@ -584,6 +618,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-033",
+    evidenceStatus: "needs-review",
     text: "What happens to believers who answer the questions correctly?",
     options: [
       { value: "a", label: "They are immediately taken to Paradise" },
@@ -600,6 +635,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-034",
+    evidenceStatus: "needs-review",
     text: "What happens to those who cannot answer the questions?",
     options: [
       { value: "a", label: "They are given another chance later" },
@@ -616,6 +652,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-035",
+    evidenceStatus: "needs-review",
     text: "What does the Quran say about Allah keeping believers firm with 'the firm word'?",
     options: [
       { value: "a", label: "It refers to the Quran itself" },
@@ -632,6 +669,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-036",
+    evidenceStatus: "needs-review",
     text: "Who is your Lord?",
     options: [
       { value: "allah", label: "Allah (God)" },
@@ -651,6 +689,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-037",
+    evidenceStatus: "needs-review",
     text: "What is your religion?",
     options: [
       { value: "islam", label: "Islam" },
@@ -670,6 +709,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-038",
+    evidenceStatus: "needs-review",
     text: "Who is Muhammad?",
     options: [
       { value: "prophet", label: "The Prophet and Messenger of Allah" },
@@ -689,6 +729,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-039",
+    evidenceStatus: "needs-review",
     text: "What is the most important pillar of Islam?",
     options: [
       { value: "shahada", label: "Shahada (Declaration of Faith)" },
@@ -708,6 +749,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-040",
+    evidenceStatus: "needs-review",
     text: "Who are the angels that question the deceased in the grave?",
     options: [
       { value: "munkar_nakir", label: "Munkar and Nakir" },
@@ -727,6 +769,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-041",
+    evidenceStatus: "needs-review",
     text: "What happens to the grave of a believer during questioning?",
     options: [
       { value: "expands", label: "It expands as far as the eye can see" },
@@ -746,6 +789,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-042",
+    evidenceStatus: "needs-review",
     text: "What happens to the grave of a disbeliever during questioning?",
     options: [
       { value: "expands", label: "It expands comfortably" },
@@ -765,6 +809,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-043",
+    evidenceStatus: "needs-review",
     text: "What should Muslims regularly seek refuge from regarding the grave?",
     options: [
       { value: "punishment", label: "The punishment of the grave" },
@@ -784,6 +829,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-044",
+    evidenceStatus: "needs-review",
     text: "What deeds can protect a person from the trials of the grave according to hadith?",
     options: [
       { value: "quran", label: "Reciting Surah Al-Mulk regularly" },
@@ -803,6 +849,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-045",
+    evidenceStatus: "needs-review",
     text: "According to Islamic belief, can the living benefit the deceased during their questioning?",
     options: [
       { value: "yes", label: "Yes, through dua (supplication) and charity on their behalf" },
@@ -822,6 +869,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-046",
+    evidenceStatus: "needs-review",
     text: "What is the relationship between one's daily prayers (Salah) and answering the questions in the grave?",
     options: [
       { value: "strength", label: "Regular prayer strengthens one's ability to answer correctly" },
@@ -843,6 +891,7 @@ export const questions: Question[] = [
   // Barzakh Questions
   {
     id: "question-047",
+    evidenceStatus: "needs-review",
     text: "What is Barzakh in Islamic belief?",
     options: [
       { value: "intermediate", label: "The intermediate state between death and resurrection" },
@@ -861,6 +910,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-048",
+    evidenceStatus: "needs-review",
     text: "How do the righteous experience Barzakh according to Islamic tradition?",
     options: [
       { value: "preview", label: "They experience a preview of Paradise's pleasures" },
@@ -879,6 +929,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-049",
+    evidenceStatus: "needs-review",
     text: "What happens to a person who neglects their prayers?",
     options: [
       { value: "sin", label: "It is a major sin that requires repentance" },
@@ -897,6 +948,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-050",
+    evidenceStatus: "needs-review",
     text: "How do the sinful experience Barzakh according to Islamic tradition?",
     options: [
       { value: "preview_hell", label: "They experience a preview of Hellfire's punishment" },
@@ -916,6 +968,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-051",
+    evidenceStatus: "needs-review",
     text: "Can the souls in Barzakh communicate with each other?",
     options: [
       { value: "yes", label: "Yes, souls can meet and communicate with each other" },
@@ -935,6 +988,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-052",
+    evidenceStatus: "needs-review",
     text: "What is the duration of Barzakh?",
     options: [
       { value: "until_resurrection", label: "From death until the Day of Resurrection" },
@@ -953,6 +1007,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-053",
+    evidenceStatus: "needs-review",
     text: "What happens to the souls of children who die before reaching maturity?",
     options: [
       { value: "paradise", label: "They go directly to Paradise" },
@@ -972,6 +1027,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-054",
+    evidenceStatus: "needs-review",
     text: "What is the concept of 'Thawab al-Qabr' (Reward of the Grave) in Islam?",
     options: [
       { value: "rewards", label: "Rewards that reach the deceased from good deeds done on their behalf" },
@@ -991,6 +1047,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-055",
+    evidenceStatus: "needs-review",
     text: "What is the Islamic view on visiting graves?",
     options: [
       { value: "encouraged", label: "It is encouraged as a reminder of death" },
@@ -1010,6 +1067,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-056",
+    evidenceStatus: "needs-review",
     text: "What is the proper etiquette when visiting graves according to Islamic teachings?",
     options: [
       { value: "greet_dua", label: "Greet the deceased and make dua for them" },
@@ -1029,6 +1087,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-057",
+    evidenceStatus: "needs-review",
     text: "What is the concept of 'Fitnat al-Qabr' (Trial of the Grave) in Islam?",
     options: [
       { value: "questioning", label: "The questioning by angels and subsequent reward or punishment" },
@@ -1048,6 +1107,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-058",
+    evidenceStatus: "needs-review",
     text: "According to Islamic belief, what happens to the body in the grave during Barzakh?",
     options: [
       { value: "preserved", label: "Allah preserves it from complete decomposition" },
@@ -1067,6 +1127,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-059",
+    evidenceStatus: "needs-review",
     text: "What is the significance of the term 'Barzakh' in the Quran?",
     options: [
       { value: "barrier", label: "It means 'barrier' or 'partition' between two things" },
@@ -1088,6 +1149,7 @@ export const questions: Question[] = [
   // Signs of the Hour Questions
   {
     id: "question-060",
+    evidenceStatus: "needs-review",
     text: "Which of the following is considered a major sign of the Day of Judgment?",
     options: [
       { value: "dajjal", label: "The appearance of the Dajjal (Antichrist)" },
@@ -1106,6 +1168,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-061",
+    evidenceStatus: "needs-review",
     text: "Which prophet will return to Earth before the Day of Judgment according to Islamic belief?",
     options: [
       { value: "isa", label: "Prophet Isa (Jesus)" },
@@ -1126,6 +1189,7 @@ export const questions: Question[] = [
 
   {
     id: "question-062",
+    evidenceStatus: "needs-review",
     text: "Which of the following is classified as a minor sign of the Day of Judgment?",
     options: [
       { value: "time_contraction", label: "The contraction of time" },
@@ -1145,6 +1209,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-063",
+    evidenceStatus: "needs-review",
     text: "In what order will the major signs of the Hour occur?",
     options: [
       { value: "sequence", label: "They will follow a specific sequence starting with the Dajjal" },
@@ -1164,6 +1229,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-064",
+    evidenceStatus: "needs-review",
     text: "What is the significance of the sun rising from the west as a sign of the Hour?",
     options: [
       { value: "repentance", label: "It marks the end of the time for accepted repentance" },
@@ -1183,6 +1249,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-065",
+    evidenceStatus: "needs-review",
     text: "Who are Gog and Magog (Yajuj and Majuj) in Islamic tradition?",
     options: [
       { value: "tribes", label: "Powerful tribes who are currently confined behind a barrier" },
@@ -1202,6 +1269,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-066",
+    evidenceStatus: "needs-review",
     text: "What is 'The Beast of the Earth' (Dabbat al-Ard) that will appear as a sign of the Hour?",
     options: [
       { value: "creature", label: "A special creature that will emerge and speak to people" },
@@ -1221,6 +1289,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-067",
+    evidenceStatus: "needs-review",
     text: "Which of these signs of the Hour has the Prophet Muhammad (PBUH) indicated are already occurring?",
     options: [
       { value: "barefoot", label: "Barefoot, destitute shepherds competing in building tall structures" },
@@ -1240,6 +1309,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-068",
+    evidenceStatus: "needs-review",
     text: "What is the Islamic view on predicting the exact time of the Day of Judgment?",
     options: [
       { value: "unknown", label: "The exact time is unknown to all creation and known only to Allah" },
@@ -1259,6 +1329,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-069",
+    evidenceStatus: "needs-review",
     text: "What will be the state of faith on Earth just before the major signs of the Hour begin?",
     options: [
       { value: "decline", label: "True faith will be rare and righteous people will be decreasing" },
@@ -1280,6 +1351,7 @@ export const questions: Question[] = [
   // Resurrection Questions
   {
     id: "question-070",
+    evidenceStatus: "needs-review",
     text: "How will the resurrection begin according to Islamic tradition?",
     options: [
       { value: "trumpet", label: "The blowing of the Trumpet by the Angel Israfil" },
@@ -1299,6 +1371,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-071",
+    evidenceStatus: "needs-review",
     text: "In what state will people be resurrected on the Day of Judgment?",
     options: [
       { value: "barefoot", label: "Barefoot, naked, and uncircumcised" },
@@ -1318,6 +1391,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-072",
+    evidenceStatus: "needs-review",
     text: "How long will the Day of Resurrection last according to Islamic tradition?",
     options: [
       { value: "50000", label: "50,000 years" },
@@ -1337,6 +1411,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-073",
+    evidenceStatus: "needs-review",
     text: "What is the 'special rain' that will precede the resurrection of bodies?",
     options: [
       { value: "water_life", label: "A rain like men's sperm from which bodies will grow" },
@@ -1356,6 +1431,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-074",
+    evidenceStatus: "needs-review",
     text: "What will happen to the earth on the Day of Resurrection?",
     options: [
       { value: "flat", label: "It will be flattened with no landmarks" },
@@ -1375,6 +1451,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-075",
+    evidenceStatus: "needs-review",
     text: "What is the 'Nafkh al-Sur' mentioned in relation to the Day of Resurrection?",
     options: [
       { value: "trumpet", label: "The blowing of the Trumpet by Angel Israfil" },
@@ -1394,6 +1471,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-076",
+    evidenceStatus: "needs-review",
     text: "What is the 'Hashr' (Gathering) that will occur after resurrection?",
     options: [
       { value: "gathering", label: "The gathering of all humanity on a vast plain for judgment" },
@@ -1413,6 +1491,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-077",
+    evidenceStatus: "needs-review",
     text: "What will be the condition of the sun on the Day of Resurrection?",
     options: [
       { value: "close", label: "It will be brought close to people's heads" },
@@ -1432,6 +1511,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-078",
+    evidenceStatus: "needs-review",
     text: "What is the concept of 'Ba'th' in relation to the Day of Resurrection?",
     options: [
       { value: "resurrection", label: "The physical resurrection of bodies from graves" },
@@ -1451,6 +1531,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-079",
+    evidenceStatus: "needs-review",
     text: "What is the 'Nushur' mentioned in relation to the Day of Resurrection?",
     options: [
       { value: "rising", label: "The rising of people from their graves" },
@@ -1470,6 +1551,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-080",
+    evidenceStatus: "needs-review",
     text: "At what age will people be resurrected according to Islamic tradition?",
     options: [
       { value: "33", label: "At the age of 33 years" },
@@ -1489,6 +1571,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-081",
+    evidenceStatus: "needs-review",
     text: "What is the 'Great Intercession' (al-Shafa'ah al-Uzma) that will occur on the Day of Resurrection?",
     options: [
       { value: "muhammad", label: "Prophet Muhammad's intercession to begin the judgment process" },
@@ -1508,6 +1591,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-082",
+    evidenceStatus: "needs-review",
     text: "What will happen to the earth and mountains during the events of resurrection?",
     options: [
       { value: "crushed", label: "The mountains will be crushed and the earth will be completely changed" },
@@ -1529,6 +1613,7 @@ export const questions: Question[] = [
   // Judgment Questions
   {
     id: "question-083",
+    evidenceStatus: "needs-review",
     text: "What is the Mizan mentioned in relation to the Day of Judgment?",
     options: [
       { value: "scales", label: "The scales that will weigh people's deeds" },
@@ -1548,6 +1633,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-084",
+    evidenceStatus: "needs-review",
     text: "What is the Sirat mentioned in relation to the Day of Judgment?",
     options: [
       { value: "bridge", label: "A bridge over Hellfire that everyone must cross" },
@@ -1567,6 +1653,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-085",
+    evidenceStatus: "needs-review",
     text: "What is the purpose of fasting in Ramadan?",
     options: [
       { value: "taqwa", label: "To attain Taqwa (God-consciousness)" },
@@ -1585,6 +1672,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-086",
+    evidenceStatus: "needs-review",
     text: "What is the 'Book of Deeds' that will be presented on the Day of Judgment?",
     options: [
       { value: "record", label: "A record of all one's actions, words, and intentions in life" },
@@ -1604,6 +1692,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-087",
+    evidenceStatus: "needs-review",
     text: "How will people receive their Book of Deeds on the Day of Judgment?",
     options: [
       { value: "right_left", label: "In their right hand (success) or left hand/behind back (failure)" },
@@ -1623,6 +1712,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-088",
+    evidenceStatus: "needs-review",
     text: "What is the 'Haud' (Pool) of the Prophet Muhammad (PBUH) mentioned in relation to the Day of Judgment?",
     options: [
       { value: "pool", label: "A pool where believers will drink before entering Paradise" },
@@ -1642,6 +1732,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-089",
+    evidenceStatus: "needs-review",
     text: "What parts of the body will testify against a person on the Day of Judgment?",
     options: [
       { value: "all", label: "Hands, feet, skin, and all other limbs" },
@@ -1661,6 +1752,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-090",
+    evidenceStatus: "needs-review",
     text: "What is the 'Day of Reckoning' (Yawm al-Hisab) in Islamic belief?",
     options: [
       { value: "accounting", label: "The day when all deeds will be accounted for" },
@@ -1680,6 +1772,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-091",
+    evidenceStatus: "needs-review",
     text: "What types of intercession (Shafa'ah) will be permitted on the Day of Judgment?",
     options: [
       { value: "multiple", label: "Multiple types including the Prophet's intercession for believers" },
@@ -1699,6 +1792,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-092",
+    evidenceStatus: "needs-review",
     text: "What will be the first deed judged on the Day of Judgment?",
     options: [
       { value: "prayer", label: "Prayer (Salah)" },
@@ -1718,6 +1812,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-093",
+    evidenceStatus: "needs-review",
     text: "What is the significance of having one's book of deeds given in the right hand?",
     options: [
       { value: "paradise", label: "It indicates success and entrance to Paradise" },
@@ -1737,6 +1832,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-094",
+    evidenceStatus: "needs-review",
     text: "What will be the currency or measure of value on the Day of Judgment?",
     options: [
       { value: "deeds", label: "Good deeds (Hasanat)" },
@@ -1756,6 +1852,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-095",
+    evidenceStatus: "needs-review",
     text: "What is the 'Mawqif' mentioned in relation to the Day of Judgment?",
     options: [
       { value: "standing", label: "The place of standing where people await judgment" },
@@ -1777,6 +1874,7 @@ export const questions: Question[] = [
   // Final Destination Questions
   {
     id: "question-096",
+    evidenceStatus: "needs-review",
     text: "What is the highest level of Paradise called?",
     options: [
       { value: "firdaus", label: "Jannat al-Firdaus" },
@@ -1795,6 +1893,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-097",
+    evidenceStatus: "needs-review",
     text: "According to Islamic belief, what is the greatest blessing for the people of Paradise?",
     options: [
       { value: "vision", label: "Seeing Allah (the beatific vision)" },
@@ -1813,6 +1912,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-098",
+    evidenceStatus: "needs-review",
     text: "How many levels or gates does Paradise have according to Islamic tradition?",
     options: [
       { value: "eight", label: "Eight levels or gates" },
@@ -1832,6 +1932,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-099",
+    evidenceStatus: "needs-review",
     text: "Are Paradise and Hellfire eternal according to Islamic belief?",
     options: [
       { value: "both", label: "Both Paradise and Hellfire are eternal" },
@@ -1851,6 +1952,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-100",
+    evidenceStatus: "needs-review",
     text: "Who will enter Paradise without being subject to judgment or punishment?",
     options: [
       {
@@ -1873,6 +1975,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-101",
+    evidenceStatus: "needs-review",
     text: "What is the description of the rivers in Paradise according to the Quran?",
     options: [
       { value: "four", label: "Four types: water, milk, wine (non-intoxicating), and honey" },
@@ -1892,6 +1995,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-102",
+    evidenceStatus: "needs-review",
     text: "What are the 'Hur al-'Ayn' mentioned in descriptions of Paradise?",
     options: [
       { value: "companions", label: "Fair companions with beautiful eyes created for Paradise" },
@@ -1911,6 +2015,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-103",
+    evidenceStatus: "needs-review",
     text: "How many levels does Hellfire have according to Islamic tradition?",
     options: [
       { value: "seven", label: "Seven levels" },
@@ -1930,6 +2035,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-104",
+    evidenceStatus: "needs-review",
     text: "According to Islamic belief, who will eventually leave Hellfire and enter Paradise?",
     options: [
       { value: "believers", label: "Believers who committed major sins and entered Hellfire" },
@@ -1949,6 +2055,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-105",
+    evidenceStatus: "needs-review",
     text: "What is the first thing the people of Paradise will eat when they enter it?",
     options: [
       { value: "fish_liver", label: "The caudate (extra) lobe of a fish liver" },
@@ -1968,6 +2075,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-106",
+    evidenceStatus: "needs-review",
     text: "What type of speech will be heard in Paradise according to the Quran?",
     options: [
       { value: "peace", label: "Only 'Peace' (Salam) and no vain or sinful speech" },
@@ -1987,6 +2095,7 @@ export const questions: Question[] = [
   },
   {
     id: "question-107",
+    evidenceStatus: "needs-review",
     text: "What is the soil of Paradise described as in Islamic tradition?",
     options: [
       { value: "musk", label: "Pure musk (fragrant substance)" },
