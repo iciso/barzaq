@@ -1,5 +1,7 @@
 "use client"
 
+import type { ComponentType } from "react"
+
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -33,7 +35,7 @@ export function QuestionScreen({
 
   // Dynamic icon component renderer
   const renderIcon = (iconName: string) => {
-    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons]
+    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons] as ComponentType<{ className?: string }> | undefined
     return IconComponent ? <IconComponent className="h-4 w-4" /> : null
   }
 
