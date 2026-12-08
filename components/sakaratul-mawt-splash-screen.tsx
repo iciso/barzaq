@@ -20,7 +20,7 @@ export function SakaratulMawtSplashScreen({ onComplete, isFirstScreen = false }:
   const [hasExplored, setHasExplored] = useState(false)
   const [showHint, setShowHint] = useState(false)
   const [showWelcomeTitle, setShowWelcomeTitle] = useState(isFirstScreen)
-  const [showImanCheck, setShowImanCheck] = useState(false)
+  const [showKnowledgeCheck, setShowKnowledgeCheck] = useState(false)
 
   useEffect(() => {
     // Show hint after 10 seconds if user hasn't explored any topics
@@ -52,23 +52,23 @@ export function SakaratulMawtSplashScreen({ onComplete, isFirstScreen = false }:
     console.log("onComplete called")
   }
 
-  const handleTestIman = () => {
-    setShowImanCheck(true)
+  const handleOpenKnowledgeCheck = () => {
+    setShowKnowledgeCheck(true)
   }
 
-  const handleImanCheckComplete = (score: number) => {
-    // Update the iman percentage based on knowledge check performance
-    const imanBoost = Math.floor(score / 10) // Convert score to a small iman boost
+  const handleKnowledgeCheckComplete = (score: number) => {
+    // The score is a knowledge-check result only; it does not represent Iman.
+    void score
 
     // We'll pass this information to the parent component
-    setShowImanCheck(false)
+    setShowKnowledgeCheck(false)
 
     // Call onComplete instead of onContinue
     handleBeginJourney()
   }
 
   // Sample knowledge check questions
-  const imanCheckQuestions = [
+  const knowledgeCheckQuestions = [
     {
       id: 1,
       text: "What is Sakaratul Mawt?",
@@ -507,16 +507,15 @@ export function SakaratulMawtSplashScreen({ onComplete, isFirstScreen = false }:
   }
 
   return (
-    console.log("Rendering SakaratulMawtSplashScreen", { showImanCheck, hasExplored }),
+    console.log("Rendering SakaratulMawtSplashScreen", { showKnowledgeCheck, hasExplored }),
     (
       <Card className="w-full bg-slate-800 text-white border-slate-700 pt-4">
-        {showImanCheck ? (
+        {showKnowledgeCheck ? (
           <ImanCheck
-            questions={imanCheckQuestions}
-            onComplete={handleImanCheckComplete}
+            questions={knowledgeCheckQuestions}
+            onComplete={handleKnowledgeCheckComplete}
             stage="Moment of Death"
             soundEnabled={false}
-            initialImanPercentage={50} // Default starting value
           />
         ) : (
           <>
@@ -646,8 +645,7 @@ export function SakaratulMawtSplashScreen({ onComplete, isFirstScreen = false }:
               <div className="bg-slate-700/50 p-4 rounded-md">
                 <h3 className="font-semibold text-amber-400 mb-2">Prepare for Your Journey</h3>
                 <p className="text-sm text-slate-300">
-                  Explore the topics above to learn about the Islamic understanding of death. This knowledge will help
-                  you answer the questions in the upcoming stages and guide your journey through the afterlife.
+                  Explore the topics above to learn about the Islamic teachings concerning death. The knowledge check will help you review what you have learned.
                 </p>
                 <p className="text-sm text-slate-300 mt-2">
                   Remember that in Islam, death is not the end but a transition to the next phase of existence. How you
@@ -665,7 +663,7 @@ export function SakaratulMawtSplashScreen({ onComplete, isFirstScreen = false }:
               {hasExplored && (
                 <div className="flex gap-3">
                   <Button
-                    onClick={handleTestIman}
+                    onClick={handleOpenKnowledgeCheck}
                     variant="outline"
                     className="border-amber-500/50 text-amber-400 hover:bg-amber-500/10"
                   >
