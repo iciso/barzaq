@@ -13,7 +13,6 @@ import { BarzaqLifeSplashScreen } from "./barzaq-life-splash-screen"
 import { SignsHourSplashScreen } from "./signs-hour-splash-screen"
 import { ResurrectionSplashScreen } from "./resurrection-splash-screen"
 import { JudgmentSplashScreen } from "./judgment-splash-screen"
-import { StageComparisonView } from "./stage-comparison-view"
 import { ImanCheck } from "./iman-check"
 import { TransitionLoader } from "./transition-loader"
 import type { GameState } from "@/lib/types"
@@ -25,13 +24,10 @@ export function BarzaqGame() {
   const [gameState, setGameState] = useState<GameState>("intro")
   const [currentStageIndex, setCurrentStageIndex] = useState(0)
   const [currentSubStage, setCurrentSubStage] = useState<
-    "splash" | "visualization" | "exploration" | "questions" | "comparison"
+    "splash" | "visualization" | "exploration" | "questions"
   >("splash")
-  const [score, setScore] = useState(0)
-  const [answers, setAnswers] = useState<Record<number, string>>({})
-  const [imanPercentage, setImanPercentage] = useState(50)
+  const [answers, setAnswers] = useState<Record<string, string>>({})
   const [isLoading, setIsLoading] = useState(false)
-  const [showComparison, setShowComparison] = useState(false)
   const [showDevTools, setShowDevTools] = useState(false)
   const [nextStageName, setNextStageName] = useState("")
 
@@ -67,7 +63,7 @@ export function BarzaqGame() {
 
     // Use a slightly longer timeout for a smoother transition
     setTimeout(() => {
-      setCurrentSubStage("questions")
+      setCurrentSubStage("visualization")
       setTimeout(() => {
         setIsLoading(false)
       }, 300) // Short delay before removing the loader to ensure smooth transition
@@ -84,48 +80,27 @@ export function BarzaqGame() {
     setCurrentSubStage("questions")
   }
 
-  // Handle answering questions
-  const handleAnswerQuestion = (questionId: number, answer: string, isCorrect: boolean) => {
-    setAnswers((prev) => ({
-      ...prev,
-      [questionId]: answer,
-    }))
-
-    if (isCorrect) {
-      setScore((prev) => prev + 1)
-      setImanPercentage((prev) => Math.min(prev + 5, 100))
-    } else {
-      setImanPercentage((prev) => Math.max(prev - 3, 0))
-    }
+  // Record learning responses; quiz performance never changes an Iman score.
+  const handleAnswerQuestion = (questionId: string | number, answer: string) => {
+    setAnswers((previous) => ({ ...previous, [String(questionId)]: answer }))
   }
 
-  // Handle completing questions
-  const handleQuestionsComplete = (finalScore: number) => {
-    console.log("Questions completed with score:", finalScore)
-    setShowComparison(true)
-    setCurrentSubStage("comparison")
-  }
-
-  // Handle comparison view completion
-  const handleComparisonComplete = () => {
+  // Completing a chapter advances the learner through the personal journey.
+  const handleQuestionsComplete = (_scorePercentage: number) => {
     setIsLoading(true)
-
     if (currentStageIndex < afterlifeStages.length - 1) {
-      // Set the next stage name for the transition loader
       const nextStage = afterlifeStages[currentStageIndex + 1]
       setNextStageName(nextStage.title)
-
       setTimeout(() => {
-        setCurrentStageIndex((prev) => prev + 1)
+        setCurrentStageIndex((previous) => previous + 1)
         setCurrentSubStage("splash")
-        setShowComparison(false)
         setIsLoading(false)
-      }, 1500)
+      }, 900)
     } else {
       setTimeout(() => {
         setGameState("result")
         setIsLoading(false)
-      }, 1500)
+      }, 900)
     }
   }
 
@@ -133,7 +108,6 @@ export function BarzaqGame() {
   const skipToStage = (stageIndex: number) => {
     setCurrentStageIndex(stageIndex)
     setCurrentSubStage("splash")
-    setShowComparison(false)
     setGameState("stage")
   }
 
@@ -217,7 +191,7 @@ export function BarzaqGame() {
           onClick={handleExplorationComplete}
           className="px-4 py-2 bg-amber-600 text-white rounded hover:bg-amber-700"
         >
-          Continue to Iman Check
+          Continue to Knowledge Check
         </button>
       </div>
     )
@@ -247,23 +221,6 @@ export function BarzaqGame() {
         )
 
       case "stage":
-        if (showComparison) {
-          return (
-            <FadeTransition show={true}>
-              <StageComparisonView
-                stage={currentStage.id}
-                imanPercentage={imanPercentage}
-                onContinue={handleComparisonComplete}
-                onBack={() => {
-                  setShowComparison(false)
-                  setCurrentSubStage("questions")
-                }}
-              />
-            </FadeTransition>
-          )
-        }
-
-        console.log("Current sub-stage:", currentSubStage)
         switch (currentSubStage) {
           case "splash":
             return <FadeTransition show={true}>{renderSplashScreen()}</FadeTransition>
@@ -276,9 +233,8 @@ export function BarzaqGame() {
               <FadeTransition show={true}>
                 <ImanCheck
                   questions={stageQuestions}
-                  onAnswer={handleAnswerQuestion}
+                  onAnswer={(questionId, answer) => handleAnswerQuestion(questionId, answer)}
                   onComplete={handleQuestionsComplete}
-                  imanPercentage={imanPercentage}
                   stage={currentStage.title}
                   soundEnabled={true}
                 />
@@ -292,15 +248,14 @@ export function BarzaqGame() {
         return (
           <FadeTransition show={true}>
             <ResultScreen
-              score={score}
-              totalQuestions={questions.length}
-              imanPercentage={imanPercentage}
+              answers={answers}
+              questions={questions}
               onRestart={() => {
                 setGameState("intro")
                 setCurrentStageIndex(0)
-                setScore(0)
+                setCurrentSubStage("splash")
                 setAnswers({})
-                setImanPercentage(50)
+                setNextStageName("")
               }}
             />
           </FadeTransition>
@@ -359,7 +314,6 @@ export function BarzaqGame() {
         gameState={gameState}
         currentStageIndex={currentStageIndex}
         currentSubStage={currentSubStage}
-        imanPercentage={imanPercentage}
       />
     </div>
   )
