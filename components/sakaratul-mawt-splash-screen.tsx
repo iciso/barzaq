@@ -660,7 +660,7 @@ export function SakaratulMawtSplashScreen({ onComplete, isFirstScreen = false }:
               <div className="text-sm text-slate-400">
                 {hasExplored
                   ? "You've explored some topics. Ready to continue?"
-                  : "Explore the topics by clicking on the two tabs and their six attendant icons each to experience the Believer's and Disbeliever's status at death, before you continue the journey"}
+                  : "Explore the topics by clicking on the tabs and their icons to study the descriptions associated with death before continuing the journey"}
               </div>
               {hasExplored && (
                 <div className="flex gap-3">
@@ -669,10 +669,10 @@ export function SakaratulMawtSplashScreen({ onComplete, isFirstScreen = false }:
                     variant="outline"
                     className="border-amber-500/50 text-amber-400 hover:bg-amber-500/10"
                   >
-                    Test Your Iman
+                    Knowledge Check
                   </Button>
                   <Button onClick={handleBeginJourney} className="bg-amber-600 hover:bg-amber-700 text-white">
-                    {isFirstScreen ? "Begin the Journey" : "Continue to Questions"}{" "}
+                    {isFirstScreen ? "Begin the Journey" : "Continue"}{" "}
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </div>
