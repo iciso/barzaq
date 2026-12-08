@@ -161,7 +161,12 @@ export function BarzaqGame() {
   const renderVisualization = () => {
     switch (currentStage.id) {
       case "death":
-        return <SakaratulMawtScene onComplete={handleVisualizationComplete} />
+        return (
+          <div className="space-y-4">
+            <SakaratulMawtScene state="believer" />
+            <button onClick={handleVisualizationComplete} className="px-4 py-2 bg-amber-600 text-white rounded hover:bg-amber-700">Continue to Exploration</button>
+          </div>
+        )
       // Add more visualizations for other stages as they are developed
       default:
         return (
