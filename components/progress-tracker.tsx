@@ -9,7 +9,7 @@ import type { Question } from "@/lib/types"
 interface ProgressTrackerProps {
   currentQuestion: number
   totalQuestions: number
-  answers: Record<number, string>
+  answers: Record<string, string>
   questions: Question[]
   barakahPoints: number
   totalPossiblePoints: number
@@ -27,7 +27,7 @@ export function ProgressTracker({
 
   // Calculate correct answers
   const correctAnswers = Object.entries(answers).filter(([id, answer]) => {
-    const question = questions.find((q) => q.id === Number.parseInt(id))
+    const question = questions.find((q) => q.id === id)
     return question?.correctAnswer === answer
   }).length
 
@@ -54,7 +54,7 @@ export function ProgressTracker({
           {isExpanded && (
             <div className="mt-3 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-300">Barakah Points:</span>
+                <span className="text-slate-300">Learning Points:</span>
                 <span className="text-amber-500">
                   {barakahPoints}/{totalPossiblePoints}
                 </span>

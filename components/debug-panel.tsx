@@ -6,10 +6,9 @@ interface DebugPanelProps {
   gameState: string
   currentStageIndex: number
   currentSubStage: string
-  imanPercentage: number
 }
 
-export function DebugPanel({ gameState, currentStageIndex, currentSubStage, imanPercentage }: DebugPanelProps) {
+export function DebugPanel({ gameState, currentStageIndex, currentSubStage }: DebugPanelProps) {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -28,7 +27,7 @@ export function DebugPanel({ gameState, currentStageIndex, currentSubStage, iman
 
   return (
     <div className="fixed top-0 right-0 bg-black/80 text-white p-4 m-4 rounded-lg z-50 text-xs font-mono">
-      <h3 className="font-bold mb-2">Debug Panel (Press B to hide)</h3>
+      <h3 className="font-bold mb-2">Developer Diagnostics (Press B to hide)</h3>
       <div className="space-y-1">
         <div>
           Game State: <span className="text-green-400">{gameState}</span>
@@ -38,9 +37,6 @@ export function DebugPanel({ gameState, currentStageIndex, currentSubStage, iman
         </div>
         <div>
           Sub Stage: <span className="text-green-400">{currentSubStage}</span>
-        </div>
-        <div>
-          Iman %: <span className="text-green-400">{imanPercentage}</span>
         </div>
       </div>
     </div>

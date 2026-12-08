@@ -1,5 +1,7 @@
 "use client"
 
+import type { ComponentType } from "react"
+
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -26,7 +28,7 @@ export function StageScreen({ stage, onContinue }: StageScreenProps) {
 
   // Dynamic icon component renderer
   const renderIcon = (iconName: string) => {
-    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons]
+    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons] as ComponentType<{ className?: string }> | undefined
     return IconComponent ? <IconComponent className="h-12 w-12" /> : null
   }
 

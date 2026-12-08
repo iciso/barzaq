@@ -1,5 +1,7 @@
 "use client"
 
+import type { ComponentType } from "react"
+
 import { useState } from "react"
 import {
   Dialog,
@@ -24,7 +26,7 @@ export function JourneyMap({ currentStage }: JourneyMapProps) {
 
   // Dynamic icon component renderer
   const renderIcon = (iconName: string) => {
-    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons]
+    const IconComponent = LucideIcons[iconName as keyof typeof LucideIcons] as ComponentType<{ className?: string }> | undefined
     return IconComponent ? <IconComponent className="h-5 w-5" /> : null
   }
 

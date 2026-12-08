@@ -11,7 +11,7 @@ export type AfterlifeStage =
   | "destination"
 
 export interface Question {
-  id: number
+  id: string
   text: string
   options: {
     value: string
@@ -21,6 +21,7 @@ export interface Question {
   explanation: string
   reference?: string
   source?: string
+  evidenceStatus?: "needs-review" | "reviewed" | "illustrative"
   points: number
   category: "faith" | "worship" | "deeds" | "knowledge"
   stage: AfterlifeStage

@@ -5,17 +5,15 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ArrowLeft, ArrowRight } from "lucide-react"
-import { ImanOMeter } from "./iman-o-meter"
 import { SakaratulMawtScene } from "./sakaratul-mawt-scene"
 
 interface StageComparisonViewProps {
   stage: string
   onContinue: () => void
   onBack: () => void
-  imanPercentage: number
 }
 
-export function StageComparisonView({ stage, onContinue, onBack, imanPercentage }: StageComparisonViewProps) {
+export function StageComparisonView({ stage, onContinue, onBack }: StageComparisonViewProps) {
   const [activeTab, setActiveTab] = useState<string>("believer")
 
   // Content for each stage and experience type
@@ -126,9 +124,6 @@ export function StageComparisonView({ stage, onContinue, onBack, imanPercentage 
         <CardTitle className="text-2xl font-bold text-amber-500 text-center">{currentStageContent.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="flex justify-center mb-4">
-          <ImanOMeter percentage={imanPercentage} showLabel={true} size="medium" />
-        </div>
 
         <Tabs defaultValue="believer" value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid grid-cols-2 bg-slate-700 mb-4">
@@ -156,12 +151,10 @@ export function StageComparisonView({ stage, onContinue, onBack, imanPercentage 
         <div className="bg-slate-700/50 p-4 rounded-md">
           <h3 className="font-semibold text-amber-400 mb-2">Your Journey</h3>
           <p className="text-sm text-slate-300">
-            Your actions and beliefs in life determine which of these experiences you will face. The Quran and Hadith
-            provide us with these descriptions as a mercy and warning, so we can prepare for this inevitable moment.
+            These are textual descriptions of experiences discussed in Islamic sources. They are presented for study and reflection, not as a judgement about any learner.
           </p>
           <p className="text-sm text-slate-300 mt-2">
-            As you continue through this journey, your choices will influence your Iman score, which represents your
-            spiritual state and determines your experience in each stage of the afterlife.
+            A knowledge-check score cannot measure Iman or determine anyone's experience in the Hereafter. Ultimate judgement belongs to Allah.
           </p>
         </div>
       </CardContent>
