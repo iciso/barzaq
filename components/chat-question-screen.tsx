@@ -6,7 +6,6 @@ import { Progress } from "@/components/ui/progress"
 import type { Question } from "@/lib/types"
 import { afterlifeStages } from "@/lib/stages"
 import * as LucideIcons from "lucide-react"
-import { ImanOMeter } from "@/components/iman-o-meter"
 import { cn } from "@/lib/utils"
 import { MessageBubble } from "./message-bubble"
 import { useSound } from "./use-sound"
@@ -16,8 +15,7 @@ interface ChatQuestionScreenProps {
   question: Question
   questionNumber: number
   totalQuestions: number
-  onAnswer: (questionId: number, answer: string) => void
-  imanPercentage: number
+  onAnswer: (questionId: string, answer: string) => void
   soundEnabled?: boolean
 }
 
@@ -33,7 +31,6 @@ export function ChatQuestionScreen({
   questionNumber,
   totalQuestions,
   onAnswer,
-  imanPercentage,
   soundEnabled = false,
 }: ChatQuestionScreenProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<string>("")
@@ -140,9 +137,6 @@ export function ChatQuestionScreen({
               {stageInfo && renderIcon(stageInfo.icon)}
             </div>
             <span>{stageInfo?.title}</span>
-          </div>
-          <div className="w-32">
-            <ImanOMeter percentage={imanPercentage} size="sm" showLabel={false} />
           </div>
         </div>
         <div className="flex justify-between items-center text-sm text-slate-400 mb-2">
