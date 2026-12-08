@@ -1,4 +1,5 @@
 import type { Question } from "./types"
+import { validateQuestionBank } from "./validate-question-bank"
 
 export const questions: Question[] = [
   // Death Stage Questions
@@ -2113,3 +2114,10 @@ export const questions: Question[] = [
     stage: "destination",
   },
 ]
+
+
+// Fail fast during development/build if the authored question bank is malformed.
+const questionBankErrors = validateQuestionBank(questions)
+if (questionBankErrors.length > 0) {
+  throw new Error(`Invalid Barzaq question bank:\n${questionBankErrors.join("\n")}`)
+}
