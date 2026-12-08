@@ -8,14 +8,12 @@ import { Label } from "@/components/ui/label"
 import { CheckCircle, XCircle, ArrowRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useSound } from "./use-sound"
-import { ImanOMeter } from "./iman-o-meter"
 import type { Question } from "@/lib/types"
 
 interface ImanCheckProps {
   questions: Question[]
-  onAnswer: (questionId: number, answer: string, isCorrect: boolean) => void
+  onAnswer: (questionId: string, answer: string, isCorrect: boolean) => void
   onComplete: (score: number) => void
-  imanPercentage?: number
   stage?: string
   soundEnabled?: boolean
 }
@@ -24,7 +22,6 @@ export function KnowledgeCheck({
   questions,
   onAnswer,
   onComplete,
-  imanPercentage = 50,
   stage = "Current Stage",
   soundEnabled = false,
 }: ImanCheckProps) {
@@ -91,12 +88,9 @@ export function KnowledgeCheck({
   return (
     <Card className="w-full bg-slate-800 text-white border-slate-700">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-amber-500">Iman Check: {stage}</CardTitle>
+        <CardTitle className="text-xl font-bold text-amber-500">Knowledge Check: {stage}</CardTitle>
         <div className="text-sm text-slate-300">
           Question {currentQuestionIndex + 1} of {questions.length}
-        </div>
-        <div className="flex justify-center mt-4">
-          <ImanOMeter percentage={imanPercentage} showLabel={true} size="small" />
         </div>
       </CardHeader>
 
