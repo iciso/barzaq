@@ -27,11 +27,15 @@ export function HellfireScene({ level = "general", intensity = "medium", interac
 
   useEffect(() => {
     // Fire animation on canvas
-    const canvas = canvasRef.current
-    if (!canvas) return
+    const canvasElement = canvasRef.current
+    if (!canvasElement) return
 
-    const ctx = canvas.getContext("2d")
-    if (!ctx) return
+    const context = canvasElement.getContext("2d")
+    if (!context) return
+
+    // Capture narrowed, non-null references for the animation callbacks.
+    const canvas = canvasElement
+    const ctx = context
 
     // Set canvas dimensions
     canvas.width = canvas.offsetWidth
