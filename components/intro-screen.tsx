@@ -57,7 +57,7 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
           <h3 className="font-semibold mb-2">Game Mechanics</h3>
           <ul className="text-sm text-slate-300 list-disc pl-5 space-y-1">
             <li>Answer questions based on Islamic teachings about faith and deeds</li>
-            <li>Earn learning points for correct answers</li>
+            <li>Complete chapter knowledge checks; results reflect learning in this activity only</li>
             <li>Explore explanations and evidence after each answer</li>
             <li>Question sources are shown where available; material awaiting verification is identified</li>
           </ul>
