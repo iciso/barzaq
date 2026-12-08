@@ -24,7 +24,7 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-center text-lg">
-          This educational game is based on authentic Islamic teachings about the afterlife journey.
+          This learning journey explores Quranic passages, Prophetic narrations and scholarly explanations concerning the Hereafter. Individual reports and interpretations are identified for careful review.
         </p>
         <div className="bg-slate-700 p-4 rounded-md">
           <h3 className="font-semibold mb-2">About Barzaq (البرزخ)</h3>
@@ -57,8 +57,8 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
           <ul className="text-sm text-slate-300 list-disc pl-5 space-y-1">
             <li>Answer questions based on Islamic teachings about faith and deeds</li>
             <li>Earn Barakah Points for correct answers</li>
-            <li>Experience the consequences of your answers</li>
-            <li>All questions are based on the Noble Quran and authentic Hadith</li>
+            <li>Explore explanations and evidence after each answer</li>
+            <li>Question sources are shown where available; material awaiting verification is identified</li>
           </ul>
         </div>
         <div className="bg-slate-700/50 p-4 rounded-md">
