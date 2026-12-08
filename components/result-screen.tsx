@@ -1,84 +1,47 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { Question } from "@/lib/types"
-import { ImanOMeter } from "./iman-o-meter"
 
 interface ResultScreenProps {
-  imanPercentage: number
-  answers: Record<number, string>
+  answers: Record<string, string>
   questions: Question[]
   onRestart: () => void
 }
 
-export function ResultScreen({ imanPercentage, answers, questions, onRestart }: ResultScreenProps) {
+export function ResultScreen({ answers, questions, onRestart }: ResultScreenProps) {
   const [activeTab, setActiveTab] = useState("summary")
-
-  // Calculate correct answers
-  const correctAnswers = Object.entries(answers).filter(([questionId, answer]) => {
-    const question = questions.find((q) => q.id === Number.parseInt(questionId))
-    return question?.correctAnswer === answer
-  }).length
-
-  // Get answered questions
-  const answeredQuestions = questions.filter((q) => answers[q.id] !== undefined)
-
-  // Get result message based on iman percentage
-  const getResultMessage = () => {
-    if (imanPercentage >= 80) {
-      return "Excellent! Your understanding of the Islamic afterlife is very strong."
-    } else if (imanPercentage >= 60) {
-      return "Good job! You have a solid understanding of the Islamic afterlife."
-    } else if (imanPercentage >= 40) {
-      return "You have a basic understanding of the Islamic afterlife, but there's room for improvement."
-    } else {
-      return "You may want to study more about the Islamic afterlife to strengthen your understanding."
-    }
-  }
+  const answeredQuestions = useMemo(() => questions.filter((question) => answers[question.id] !== undefined), [answers, questions])
+  const correctAnswers = answeredQuestions.filter((question) => answers[question.id] === question.correctAnswer).length
+  const percentage = answeredQuestions.length ? Math.round((correctAnswers / answeredQuestions.length) * 100) : 0
 
   return (
     <Card className="w-full bg-slate-800 border-slate-700 text-white">
       <CardHeader className="border-b border-slate-700">
-        <CardTitle className="text-2xl text-amber-500">Your Journey Results</CardTitle>
+        <CardTitle className="text-2xl text-amber-500">Your Learning Journey</CardTitle>
       </CardHeader>
       <CardContent className="pt-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid grid-cols-2 mb-6 bg-slate-700">
-            <TabsTrigger value="summary" className="data-[state=active]:bg-amber-600">
-              Summary
-            </TabsTrigger>
-            <TabsTrigger value="answers" className="data-[state=active]:bg-amber-600">
-              Your Answers
-            </TabsTrigger>
+            <TabsTrigger value="summary">Summary</TabsTrigger>
+            <TabsTrigger value="answers">Review Answers</TabsTrigger>
           </TabsList>
           <TabsContent value="summary" className="mt-0">
-            <div className="space-y-6">
-              <div className="p-4 bg-slate-700/50 rounded-lg">
-                <h3 className="text-lg font-medium mb-2">Iman Level</h3>
-                <ImanOMeter percentage={imanPercentage} size="md" />
+            <div className="space-y-5">
+              <div className="p-5 bg-slate-700/50 rounded-lg text-center">
+                <p className="text-sm text-slate-400">Knowledge-check performance</p>
+                <p className="text-4xl font-bold text-amber-400 mt-2">{percentage}%</p>
+                <p className="text-slate-300 mt-2">{correctAnswers} correct out of {answeredQuestions.length} answered</p>
               </div>
-
-              <div className="p-4 bg-slate-700/50 rounded-lg">
-                <h3 className="text-lg font-medium mb-2">Performance</h3>
-                <div className="grid grid-cols-2 gap-4 text-center">
-                  <div>
-                    <p className="text-sm text-slate-400">Correct Answers</p>
-                    <p className="text-2xl font-bold text-green-500">{correctAnswers}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-slate-400">Total Questions</p>
-                    <p className="text-2xl font-bold text-amber-500">{answeredQuestions.length}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 bg-slate-700/50 rounded-lg">
-                <h3 className="text-lg font-medium mb-2">Feedback</h3>
-                <p className="text-slate-300">{getResultMessage()}</p>
-              </div>
+              <p className="text-slate-300">
+                This result describes performance on the questions in this game. It does not measure Iman, determine anyone's standing before Allah, or predict anyone's fate in the Hereafter.
+              </p>
+              <p className="text-slate-300">
+                Revisit the chapters, read the cited sources, and continue learning with humility and reflection.
+              </p>
             </div>
           </TabsContent>
           <TabsContent value="answers" className="mt-0">
@@ -86,27 +49,16 @@ export function ResultScreen({ imanPercentage, answers, questions, onRestart }: 
               {answeredQuestions.map((question) => {
                 const userAnswer = answers[question.id]
                 const isCorrect = userAnswer === question.correctAnswer
-                const userOption = question.options.find((o) => o.value === userAnswer)
-                const correctOption = question.options.find((o) => o.value === question.correctAnswer)
-
+                const userOption = question.options.find((option) => option.value === userAnswer)
+                const correctOption = question.options.find((option) => option.value === question.correctAnswer)
                 return (
                   <div key={question.id} className="p-4 bg-slate-700/50 rounded-lg">
                     <p className="font-medium mb-2">{question.text}</p>
-                    <div className="space-y-1 mb-2">
-                      <p className="text-sm">
-                        <span className="text-slate-400">Your answer: </span>
-                        <span className={isCorrect ? "text-green-500" : "text-red-500"}>
-                          {userOption?.label || userAnswer}
-                        </span>
-                      </p>
-                      {!isCorrect && (
-                        <p className="text-sm">
-                          <span className="text-slate-400">Correct answer: </span>
-                          <span className="text-green-500">{correctOption?.label || question.correctAnswer}</span>
-                        </p>
-                      )}
-                    </div>
-                    <p className="text-xs text-slate-400 mt-2">{question.explanation}</p>
+                    <p className="text-sm"><span className="text-slate-400">Your answer: </span><span className={isCorrect ? "text-green-400" : "text-amber-300"}>{userOption?.label || userAnswer}</span></p>
+                    {!isCorrect && <p className="text-sm mt-1"><span className="text-slate-400">Suggested answer: </span><span className="text-green-400">{correctOption?.label || question.correctAnswer}</span></p>}
+                    <p className="text-sm text-slate-300 mt-3">{question.explanation}</p>
+                    {question.reference && <p className="text-sm text-slate-300 mt-2">{question.reference}</p>}
+                    {question.source && <p className="text-xs text-slate-400 mt-1">Source: {question.source}</p>}
                   </div>
                 )
               })}
@@ -115,9 +67,7 @@ export function ResultScreen({ imanPercentage, answers, questions, onRestart }: 
         </Tabs>
       </CardContent>
       <CardFooter className="border-t border-slate-700 pt-4">
-        <Button onClick={onRestart} className="w-full bg-amber-600 hover:bg-amber-700">
-          Start New Journey
-        </Button>
+        <Button onClick={onRestart} className="w-full bg-amber-600 hover:bg-amber-700">Start a New Journey</Button>
       </CardFooter>
     </Card>
   )
