@@ -21,7 +21,8 @@ export interface Question {
   explanation: string
   reference?: string
   source?: string
-  evidenceStatus?: "needs-review" | "reviewed" | "illustrative"
+  sourceUrl?: string
+  evidenceStatus?: "needs-review" | "source-linked" | "reviewed" | "illustrative"
   points: number
   category: "faith" | "worship" | "deeds" | "knowledge"
   stage: AfterlifeStage

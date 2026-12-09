@@ -26,7 +26,7 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-center text-lg">
-          This learning journey explores Quranic passages, Prophetic narrations and scholarly explanations concerning the Hereafter. Individual reports and interpretations are identified for careful review.
+          Explore what the Quran and authentic Prophetic teachings say about death, Barzakh, resurrection and the Hereafter. Learn one stage at a time, with explanations and direct links to the cited texts.
         </p>
         <div className="bg-slate-700 p-4 rounded-md">
           <h3 className="font-semibold mb-2">About Barzaq (البرزخ)</h3>
@@ -56,10 +56,10 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
         <div className="bg-slate-700 p-4 rounded-md">
           <h3 className="font-semibold mb-2">Game Mechanics</h3>
           <ul className="text-sm text-slate-300 list-disc pl-5 space-y-1">
-            <li>Answer questions based on Islamic teachings about faith and deeds</li>
-            <li>Earn learning points for correct answers</li>
-            <li>Explore explanations and evidence after each answer</li>
-            <li>Question sources are shown where available; material awaiting verification is identified</li>
+            <li>Begin with Stage 1 and progress through the eight learning stages</li>
+            <li>Choose an answer to reveal an explanation and the supporting Quran or Hadith reference</li>
+            <li>Use “Open cited source” to read the original text for yourself</li>
+            <li>Your Knowledge Check result measures this activity only; it does not measure faith or predict anyone's fate</li>
           </ul>
         </div>
         <div className="bg-slate-700/50 p-4 rounded-md">

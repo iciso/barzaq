@@ -15,7 +15,8 @@ interface LearningQuestion {
   explanation: string
   reference?: string
   source?: string
-  evidenceStatus?: "needs-review" | "reviewed" | "illustrative"
+  sourceUrl?: string
+  evidenceStatus?: "needs-review" | "source-linked" | "reviewed" | "illustrative"
 }
 
 interface ImanCheckProps {
@@ -128,9 +129,9 @@ export function ImanCheck({
                     <p className="text-slate-200">{currentQuestion.explanation}</p>
                     {currentQuestion.reference && <p className="text-sm text-slate-300 mt-3">{currentQuestion.reference}</p>}
                     {currentQuestion.source && <p className="text-xs text-slate-400 mt-1">Source: {currentQuestion.source}</p>}
-                    {currentQuestion.evidenceStatus !== "reviewed" && (
-                      <p className="text-xs text-amber-300 mt-3">Editorial note: this material is awaiting source verification.</p>
-                    )}
+                    {currentQuestion.sourceUrl && <a href={currentQuestion.sourceUrl} target="_blank" rel="noreferrer" className="inline-block text-sm text-sky-300 underline mt-2">Open cited source</a>}
+                    {currentQuestion.evidenceStatus === "needs-review" && <p className="text-xs text-amber-300 mt-3">Editorial note: this material is awaiting source verification.</p>}
+                    {currentQuestion.evidenceStatus === "illustrative" && <p className="text-xs text-slate-400 mt-3">Educational illustration only; not a literal description of the unseen.</p>}
                   </div>
                 )}
               </motion.div>
