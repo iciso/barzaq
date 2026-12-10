@@ -14,13 +14,12 @@ export const afterlifeStages: StageInfo[] = [
   {
     id: "soul_journey",
     title: "Journey of the Soul",
-    description: "The soul's journey after leaving the body",
+    description: "What revelation tells us—and what remains unseen",
     longDescription:
-      "After death, the souls of believers are said to be carried upward through the heavens, while the souls of disbelievers face obstacles. The soul then returns to witness its funeral and burial.",
-    quoteText:
-      "Then why, when the soul at death reaches the throat, And you are at that time looking on, And We are nearer to him than you, but you do not see.",
-    quoteSource: "Quran 56:83-85",
-    icon: "Wind", // Representing the soul's movement
+      "This stage explores the Barzakh between death and resurrection, the Quranic references to the records of the righteous and the wicked, and the special status described for martyrs. It also examines the specific report that a deceased person hears departing footsteps after burial. Islamic teaching does not permit us to turn these texts into unsupported claims about every soul's location, awareness, or communication with the living.",
+    quoteText: "And behind them is a barrier (Barzakh) until the day they are resurrected.",
+    quoteSource: "Quran 23:100",
+    icon: "Wind", // A restrained symbol for the unseen journey
   },
   {
     id: "questioning",
